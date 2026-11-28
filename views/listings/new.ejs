@@ -1,0 +1,62 @@
+<% layout('/layouts/boilerplate.ejs') %>
+
+<body>
+  <div class="row mt-2">
+    <div class="col-8 offset-2">
+
+      <h3>Create a new listing</h3>
+
+      <form method="Post" action="/listings" novalidate class="needs-validation">
+
+        <div class="row">
+          <div class="mb-3 col-md-8">
+            <label for="title" class="form-lable">Title</label>
+            <input name="listing[title]" placeholder="Enter title" type="text" class="form-control" required>
+            <div class="valid-feedback">Good</div>
+            <div class="invalid-feedback">Please Entre a Title</div>
+          </div>
+
+          <div class="mb-3 col-md-4">
+            <label for="price" class="form-lable">Price</label>
+            <input name="listing[price]" placeholder="-/-" class="form-control" required>
+            <div class="valid-feedback">Good</div>
+            <div class="invalid-feedback">Please Entre the Price</div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-lable">Description</label>
+          <textarea name="listing[description]" placeholder="Write here..." class="form-control" required></textarea>
+          <div class="valid-feedback">Good</div>
+          <div class="invalid-feedback">Please Entre add a description</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="image" class="form-lable">Image URL</label>
+          <input name="listing[image]" placeholder="Enter image URL" type="'text" class="form-control">
+        </div>
+
+        <div class="row">
+          <div class="mb-3 col-md-8">
+            <label for="location" class="form-lable">Location</label>
+            <input name="listing[location]" placeholder="Enter location" type="text" class="form-control" required>
+            <div class="valid-feedback">Good</div>
+            <div class="invalid-feedback">Please Entre the location</div>
+          </div>
+
+          <div class="mb-3 col-md-4">
+            <label for="country" class="form-lable">Country</label>
+            <input name="listing[country]" placeholder="Enter country name" type="text" class="form-control" required>
+            <div class="valid-feedback">Good</div>
+            <div class="invalid-feedback">Please Entre a Country</div>
+          </div>
+        </div>
+        <br>
+        <div class="btns">
+          <button class="btn btn-dark add-btn">Add</button>
+          <a href="/listings" class="btn cancel-btn">Cancel</a>
+        </div>
+      </form><br>
+    </div>
+  </div>
+</body>
