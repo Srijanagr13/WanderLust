@@ -3,7 +3,7 @@
   <div class="col-8 offset-2">
     <h3>Edit Your Listing</h3>
     <br>
-    <form method="POST" action="/listings/<%=listing._id %>?_method=PUT" novalidate class="needs-validation">
+    <form method="POST" action="/wanderlust/listings/<%=listing._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
 
       <div class="row mb-3">
         <div class="col-md-9">
@@ -28,9 +28,14 @@
         <div class="invalid-feedback">This cannot be empty</div>
       </div>
 
+      <div class="mb-3 ">
+        Original image<br>
+        <img src="<%=originalImageUrl %>" class="w-50">
+      </div>
+
       <div class="mb-3">
         <label for="image" class="form-lable" required>Image URL</label>
-        <input name="listing[image]" value="<%=listing.image %>" class="form-control">
+        <input name="listing[image]" type="file" value="<%=listing.image.filename %>" class="form-control">
       </div>
 
       <div class="row mb-3">
@@ -53,7 +58,7 @@
 </div>
 <div class="btns">
   <button class=" btn apply-btn btn-dark offset-2">Apply</button>
-  <a href="/listings/<%= listing._id %>" class="btn cancel-btn">Cancel</a>
+  <a href="/wanderlust/listings/<%= listing._id %>" class="btn cancel-btn">Cancel</a>
 </div>
 </form>
 <br></br>

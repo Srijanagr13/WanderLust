@@ -1,0 +1,33 @@
+<% layout('/layouts/boilerplate.ejs') %>
+<div class="row mt-3 ">
+
+  <div class="col-6 offset-3 mt-2">
+    <h3 class="col-6 offset-3 mb-5 mt-4">Signup to Wanderlust</h3>
+
+    <form method="Post" class="needs-validation" novalidate action="/wanderlust/signup">
+
+      <div class="col-6 offset-3 mb-3">
+        <label for="username" class="form-lable">Username</label>
+        <input name="username" id="username" type="text" class="form-control" required>
+        <div class="valid-feedback">Good</div>
+        <div class="invalid-feedback">This cannot be empty</div>
+      </div>
+
+      <div class="col-6 offset-3 mb-3">
+        <label for="email" class="form-lable">Email</label>
+        <input name="email" id="email" type="email" class="form-control" required>
+        <div class="valid-feedback">Good</div>
+        <div class="invalid-feedback">This cannot be empty</div>
+      </div>
+
+      <div class="col-6 offset-3 mb-5">
+        <label for="password" class="form-lable">Password</label>
+        <input name="password" type="password" id="password" class="form-control" required>
+        <div class="valid-feedback">Good</div>
+        <div class="invalid-feedback">This cannot be empty</div>
+      </div>
+
+      <button class="btn btn-dark offset-3">SignUp</button>
+    </form>
+  </div>
+</div>
