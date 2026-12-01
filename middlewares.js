@@ -21,7 +21,7 @@ module.exports.validateReview = (req, res, next) => {
   console.log(error);
   if (error) {
     let err = error.details.map((el) => el.message).join(",");
-    throw new ExpressError(404, err);
+    throw new ExpressError(400, err);
   } else {
     next();
   }
@@ -54,7 +54,7 @@ module.exports.saveRedirectUrl = (req, res, next) => {
 module.exports.isOwner = async (req, res, next) => {
   let { id } = req.params;
   let listing = await Listing.findById(id);
-  if (!listing.owner.equals(res.locals.currUser._id)) {
+  if (!listing || !listing.owner.equals(res.locals.currUser._id)) {
     req.flash("error", "Yor are not permitted!!");
     return res.redirect(`/wanderlust/listings/${id}`);
   }
@@ -65,7 +65,7 @@ module.exports.isOwner = async (req, res, next) => {
 module.exports.isReviewAuthor = async (req, res, next) => {
   let { id, reviewId } = req.params;
   let review = await Review.findById(reviewId);
-  if (!review.author._id.equals(res.locals.currUser._id)) {
+  if (!review || !review.author._id.equals(res.locals.currUser._id)) {
     req.flash("error", "Yor are not permitted!!");
     return res.redirect(`/wanderlust/listings/${id}`);
   }

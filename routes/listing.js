@@ -12,6 +12,7 @@ router
   .route("/")
   .get(wrapAsync(listingController.index)) /* Index route */
   .post(
+    isLoggedIn,
     upload.single("listing[image]"),
     validateListing,
     wrapAsync(listingController.addListing),
@@ -23,6 +24,8 @@ router
   .route("/:id")
   .get(wrapAsync(listingController.show)) /* Show route */
   .put(
+    isLoggedIn,
+    isOwner,
     upload.single("listing[image]"),
     validateListing,
     wrapAsync(listingController.editListing),

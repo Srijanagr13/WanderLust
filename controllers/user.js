@@ -23,10 +23,9 @@ module.exports.signup=async (req, res, next) => {
   }
 
 module.exports.loginForm=(req, res) => {
-  if (req.query.returnTo) {
+  if (req.query.returnTo && req.query.returnTo.startsWith("/wanderlust/listings/")) {
     req.session.redirectUrl = req.query.returnTo;
   }
-  
   res.render("users/login.ejs");
 }
 

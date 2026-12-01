@@ -1,3 +1,17 @@
+<style>
+  #login-btns a,
+  .listing-links a {
+    opacity: 0.7;
+  }
+
+  #login-btns a:hover,
+  .listing-links a:hover {
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+</style>
+
 <nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top mb-2">
   <div class="container-fluid">
     <a class="navbar-brand" href="/wanderlust"><i class="fa-regular fa-compass"></i> <b>Wanderlust</b></a>
@@ -5,23 +19,24 @@
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+    <div class="collapse navbar-collapse listing-links" id="navbarNavAltMarkup">
       <div class="navbar-nav">
         <!-- <a class="nav-link" href="/wanderlust">Home</a> -->
         <a class="nav-link" href="/wanderlust/listings">Explore</a>
+        <a class="nav-link " href="/wanderlust/listings/new">Add new listing</a>
+
       </div>
 
-      <div class="navbar-nav ms-auto">
-        <a class="nav-link " href="/wanderlust/listings/new">Add new listing</a>
+      <div id="login-btns" class="navbar-nav ms-auto">
 
         <% if(!currUser){ %>
         <a class="nav-link" href="/wanderlust/login"><b>Login</b></a>
         <a class="nav-link" href="/wanderlust/signup"><b>Signup</b></a>
         <% }%>
         <% if(currUser){  %>
-        <a class="nav-link" href="/wanderlust/logout"><b>Logout</b>  <i class="fa-solid fa-arrow-right-from-bracket"></i>
-        <% } %></a>
-        
+        <a class="nav-link" href="/wanderlust/logout"><b>Logout </b><i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <% } %></a>
+
       </div>
     </div>
   </div>
