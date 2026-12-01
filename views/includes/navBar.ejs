@@ -1,11 +1,13 @@
 <style>
   #login-btns a,
-  .listing-links a {
+  .listing-links a,
+  .logout-btn {
     opacity: 0.7;
   }
 
   #login-btns a:hover,
-  .listing-links a:hover {
+  .listing-links a:hover,
+  .logout-btn:hover {
     opacity: 1;
     text-decoration: underline;
     text-underline-offset: 5px;
@@ -34,8 +36,12 @@
         <a class="nav-link" href="/wanderlust/signup"><b>Signup</b></a>
         <% }%>
         <% if(currUser){  %>
-        <a class="nav-link" href="/wanderlust/logout"><b>Logout </b><i class="fa-solid fa-arrow-right-from-bracket"></i>
-          <% } %></a>
+        <form action="/wanderlust/logout" method="POST" class="d-inline">
+          <button type="submit" class="nav-link btn btn-link logout-btn">
+            <b>Logout</b> <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          </button>
+        </form>
+        <% } %>
 
       </div>
     </div>
