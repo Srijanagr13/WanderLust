@@ -5,6 +5,7 @@
   "author": "Srijan Agrawal",
   "type": "commonjs",
   "main": "app.js",
+  "start": "node app.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },

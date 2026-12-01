@@ -79,7 +79,7 @@ app.use("/wanderlust", userRouter);
 
 /* route for invalid paths */
 app.all("/{*splat}", (req, res, next) => {
-  next(new ExpressError(400, "Page Not Found"));
+  next(new ExpressError(404, "Page Not Found"));
 });
 
 /* Error Handling using middleware */
