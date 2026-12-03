@@ -7,3 +7,12 @@ if (addReviewBtn && reviewForm) {
     reviewForm.hidden = false;
   });
 }
+let cancelReviewBtn = document.getElementById("cancelReviewBtn");
+let reviewFormContainer = document.getElementById("reviewFormContainer");
+
+cancelReviewBtn.addEventListener("click", () => {
+  reviewFormContainer.hidden = true;
+  addReviewBtn.hidden = false;
+
+  document.querySelector("#reviewFormContainer form").reset();
+});

@@ -1,22 +1,8 @@
-<style>
-  #login-btns a,
-  .listing-links a,
-  .logout-btn {
-    opacity: 0.7;
-  }
-
-  #login-btns a:hover,
-  .listing-links a:hover,
-  .logout-btn:hover {
-    opacity: 1;
-    text-decoration: underline;
-    text-underline-offset: 5px;
-  }
-</style>
+<link rel="stylesheet" href="/css/navBar.css">
 
 <nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top mb-2">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="/wanderlust"><i class="fa-regular fa-compass"></i> <b>Wanderlust</b></a>
+  <div class="container-fluid ms-1">
+    <a class="navbar-brand" href="/wanderlust"><i class="fa-regular fa-compass"></i> <b class="ms-1">Wanderlust</b></a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -36,7 +22,7 @@
         <a class="nav-link" href="/wanderlust/signup"><b>Signup</b></a>
         <% }%>
         <% if(currUser){  %>
-        <form action="/wanderlust/logout" method="POST" class="d-inline">
+        <form action="/wanderlust/logout" method="Post" class="d-inline">
           <button type="submit" class="nav-link btn btn-link logout-btn">
             <b>Logout</b> <i class="fa-solid fa-arrow-right-from-bracket"></i>
           </button>

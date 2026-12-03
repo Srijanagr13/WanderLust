@@ -1,0 +1,23 @@
+  #login-btns a,
+  .listing-links a,
+  .logout-btn {
+    opacity: 0.8;
+  }
+
+  #login-btns a:hover,
+  .listing-links a:hover,
+  .logout-btn:hover {
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    
+  }
+  .listing-links a{
+    font-weight:600 !important;
+    margin-left: 20px;
+  }
+
+  .fa-compass {
+    color: red;
+  }
+  

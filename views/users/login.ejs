@@ -1,27 +1,43 @@
 <% layout('/layouts/boilerplate.ejs') %>
-<div class="row mt-3 ">
+<link rel="stylesheet" href="/css/LoginPage.css">
 
-  <div class="col-6 offset-3 mt-2">
-    <h2 class="col-6 offset-3 mb-5 mt-4">Login</h2>
+<div class="row mt-5">
+  <div class="col-4 offset-4">
+    <div class="card show-card login-card">
+      <div class="card-body">
 
-    <form method="Post" class="needs-validation" novalidate action="/wanderlust/login">
+        <h2 class="text-center mt-4 login-title">Welcome Back</h2>
+        <p class="col-8 offset-2 text-center mb-4">Continue Exploring..</p>
 
-      <div class="col-6 offset-3 mb-3">
-        <label for="username" class="form-lable">Username</label>
-        <input name="username" id="username" type="text" class="form-control" required>
-        <div class="valid-feedback">Good</div>
-        <div class="invalid-feedback">This cannot be empty</div>
+        <form method="Post" class="needs-validation" novalidate action="/wanderlust/login">
+
+          <div class="col-8 offset-2 mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input name="username" id="username" type="text" class="form-control" required>
+            <div class="valid-feedback">Good</div>
+            <div class="invalid-feedback">This cannot be empty</div>
+          </div>
+
+          <div class="col-8 offset-2 mb-4">
+            <label for="password" class="form-label">Password</label>
+
+            <div class="password-wrapper">
+              <input name="password" type="password" id="password" class="form-control" required>
+
+              <button type="button" id="togglePassword" class="password-toggle">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+
+            <div class="valid-feedback">Good</div>
+            <div class="invalid-feedback">This cannot be empty</div>
+          </div>
+
+          <button class="btn btn-dark offset-2 mb-4">Login</button>
+
+        </form>
       </div>
-
-      <div class="col-6 offset-3 mb-5">
-        <label for="password" class="form-lable">Password</label>
-        <input name="password" type="password" id="password" class="form-control" required>
-        <div class="valid-feedback">Good</div>
-        <div class="invalid-feedback">This cannot be empty</div>
-      </div>
-
-      <button class="btn btn-dark offset-3">Login</button>
-
-    </form>
+    </div>
   </div>
 </div>
+<script src="/js/LoginPage.js"></script>
