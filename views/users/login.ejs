@@ -1,43 +1,54 @@
 <% layout('/layouts/boilerplate.ejs') %>
-<link rel="stylesheet" href="/css/LoginPage.css">
+<link rel="stylesheet" href="/css/user/authPages.css">
 
-<div class="row mt-5 mb-4">
-  <div class="col-4 offset-4">
-    <div class="card show-card login-card ">
-      <div class="card-body">
+<main class="auth-page auth-login">
+  <section class="auth-shell">
+    <div class="auth-visual">
+      <a href="/" class="auth-brand">
+        <i class="fa-regular fa-compass"></i>
+        <span>Wanderlust</span>
+      </a>
+      <div class="auth-visual__content">
+        <span class="auth-eyebrow">WANDERLUST · YOUR NEXT CHAPTER</span>
+        <h1>There’s more<br>out there <em>to see.</em></h1>
+        <p>Find places worth remembering. Your next stay is just around the corner.</p>
+      </div>
+      <span class="auth-visual__foot">MAKE ROOM FOR NEW STORIES</span>
+    </div>
 
-        <h2 class="text-center mt-3 login-title">Welcome Back</h2>
-        <p class="col-8 offset-2 text-center mb-4">Continue Exploring..</p>
+    <div class="auth-panel">
+      <div class="auth-panel__inner">
+        <span class="auth-kicker">WELCOME BACK</span>
+        <h2>Good to see you<br><em>again.</em></h2>
+        <p class="auth-intro">Sign in to pick up where your journey left off.</p>
 
-        <form method="Post" class="needs-validation" novalidate action="/login">
-
-          <div class="col-8 offset-2 mb-3">
-            <label for="username" class="form-label">Username</label>
-            <input name="username" id="username" type="text" class="form-control" required>
-            <div class="valid-feedback">Good</div>
-            <div class="invalid-feedback">This cannot be empty</div>
+        <form method="POST" class="needs-validation auth-form" novalidate action="/login">
+          <div class="auth-field">
+            <label for="username">Username</label>
+            <input name="username" id="username" type="text" class="form-control" placeholder="Enter your username" autocomplete="username" required>
+            <div class="valid-feedback">Looks good.</div>
+            <div class="invalid-feedback">Please enter your username.</div>
           </div>
 
-          <div class="col-8 offset-2 mb-4">
-            <label for="password" class="form-label">Password</label>
-
+          <div class="auth-field">
+            <label for="password">Password</label>
             <div class="password-wrapper">
-              <input name="password" type="password" id="password" class="form-control" required>
-
-              <button type="button" id="togglePassword" class="password-toggle">
+              <input name="password" type="password" id="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required>
+              <button type="button" id="togglePassword" class="password-toggle" aria-label="Show password">
                 <i class="fa-regular fa-eye"></i>
               </button>
             </div>
-
-            <div class="valid-feedback">Good</div>
-            <div class="invalid-feedback">This cannot be empty</div>
+            <div class="valid-feedback">Looks good.</div>
+            <div class="invalid-feedback">Please enter your password.</div>
           </div>
 
-          <button class="btn btn-dark offset-2 mb-1 mt-3">Login</button>
-
+          <button class="auth-submit" type="submit">Login <span aria-hidden="true">↗</span></button>
         </form>
+
+        <p class="auth-switch">New to Wanderlust? <a href="/signup">Create an account</a></p>
       </div>
     </div>
-  </div>
-</div>
+  </section>
+</main>
+
 <script src="/js/LoginPage.js"></script>

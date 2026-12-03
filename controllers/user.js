@@ -31,7 +31,7 @@ module.exports.loginForm=(req, res) => {
 
 module.exports.login=async (req, res) => {
     req.flash("success", "successfully logged in to Wanderlust!");
-    let redirectUrl = res.locals.redirectUrl || "/listings";
+    let redirectUrl = res.locals.redirectUrl || "/";
     res.redirect(redirectUrl);
   }
 
@@ -41,6 +41,6 @@ module.exports.logout=(req, res, next) => {
       next(err);
     }
     req.flash("success", "successfully logged out!");
-    res.redirect("/listings");
+    res.redirect("/");
   });
 }

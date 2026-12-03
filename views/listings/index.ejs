@@ -1,33 +1,87 @@
 <% layout('/layouts/boilerplate.ejs') %>
-<link rel="stylesheet" href="/css/indexPage.css">
+<link rel="stylesheet" href="/css/listings/indexPage.css">
 
-<div class="container listing-index">
+<main class="listing-index">
+  <section class="listing-index__intro">
+    <div class="listing-index__intro-inner">
+      <div class="listing-index__eyebrow">
+        <span class="listing-index__eyebrow-line"></span>
+        THE WANDERLUST COLLECTION
+      </div>
 
-  <h3 class="listing-heading">Explore All Listings</h3>
-
-  <div class="row row-cols-lg-3 row-cols-md-2 row-cols-1 g-4">
-
-    <% for(let listing of allListings){ %>
-
-    <div class="col">
-      <a href="/listings/<%= listing._id %>" class="listing-link">
-
-        <div class="card listing-card index-listing-card">
-
-          <img src="<%= listing.image.url %>" class="card-img-top" alt="<%= listing.title %>" style="height: 20rem;">
-          <div class="card-img-overlay"></div>
-
-          <div class="card-body">
-            <h5 class="card-title"><%= listing.title %></h5>
-
-            <p class="card-text">
-              <b>₹<%= listing.price.toLocaleString('en-IN') %></b>
-              <span>/ night</span>
-            </p>
-          </div>
+      <div class="listing-index__heading-row">
+        <div>
+          <h1>Find your <em>somewhere.</em></h1>
+          <p class="listing-index__subtitle">
+            One-of-a-kind places for the trips you’ll remember.
+          </p>
         </div>
+
+        <div class="listing-index__count">
+          <span class="listing-index__count-number"><%= allListings.length %></span>
+          <span class="listing-index__count-label">PLACES TO<br>DISCOVER</span>
+        </div>
+      </div>
+
+      <div class="listing-index__rule"></div>
+      <div class="listing-index__meta">
+        <span>TAKE THE LONG WAY. STAY A LITTLE LONGER.</span>
+        <span>01 — THE COLLECTION</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="listing-index__collection">
+    <div class="listing-index__collection-top">
+      <div>
+        <span class="listing-index__section-kicker">MADE FOR GETTING AWAY</span>
+        <h2>Explore all stays</h2>
+      </div>
+      <a href="/listings/new" class="listing-index__host-link">
+        Have a place to share? <span>Become a host <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
       </a>
     </div>
+
+    <% if (allListings.length === 0) { %>
+    <div class="listing-index__empty">
+      <span class="listing-index__empty-mark">W.</span>
+      <h3>Your next escape starts here.</h3>
+      <p>There are no stays listed yet. Be the first to share a place.</p>
+      <a href="/listings/new" class="listing-index__button">
+        Add the first listing <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+    <% } else { %>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 listing-index__grid">
+      <% for (let listing of allListings) { %>
+      <div class="col">
+        <a href="/listings/<%= listing._id %>" class="listing-link">
+          <article class="listing-card">
+            <div class="listing-card__image-wrap">
+              <img src="<%= listing.image.url %>" class="listing-card__image" alt="<%= listing.title %>" loading="lazy">
+              <span class="listing-card__image-label">WANDERLUST STAY</span>
+              <span class="listing-card__image-arrow">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </span>
+            </div>
+
+            <div class="listing-card__body">
+              <h3 class="listing-card__title"><%= listing.title %></h3>
+              <div class="listing-card__price">
+                <strong>₹<%= listing.price.toLocaleString('en-IN') %></strong>
+                <span> / night</span>
+              </div>
+            </div>
+          </article>
+        </a>
+      </div>
+      <% } %>
+    </div>
     <% } %>
-  </div>
-</div>
+  </section>
+
+  <section class="listing-index__bottom">
+    <span>GOOD PLACES. BETTER STORIES.</span>
+    <a href="/listings/new">SHARE YOUR SPACE <i class="fa-solid fa-arrow-right"></i></a>
+  </section>
+</main>

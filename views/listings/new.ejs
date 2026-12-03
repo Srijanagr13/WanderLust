@@ -1,64 +1,115 @@
 <% layout('/layouts/boilerplate.ejs') %>
+<link rel="stylesheet" href="/css/listings/newPage.css">
 
-<body>
-  <div class="row mt-4">
-    <div class="col-8 offset-2 ">
+<main class="new-listing-page">
+  <div class="new-listing-page__container">
 
-      <h3 class="mb-4">Create a new listing</h3>
+    <div class="new-listing-page__topline">
+      <a href="/listings" class="new-listing-page__back">
+        <i class="fa-solid fa-arrow-left"></i> BACK TO ALL STAYS
+      </a>
+      <span>W / HOST</span>
+    </div>
 
-      <form method="Post" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
+    <section class="new-listing-page__intro">
+      <div class="new-listing-page__eyebrow">
+        <span></span> FOR THE PEOPLE WITH A PLACE TO SHARE
+      </div>
 
-        <div class="row">
-          <div class="mb-3 col-md-8">
-            <label for="title" class="form-lable">Title</label>
-            <input name="listing[title]" placeholder="Enter title" type="text" class="form-control" required>
-            <div class="valid-feedback">Good</div>
-            <div class="invalid-feedback">Please Entre a Title</div>
+      <div class="new-listing-page__intro-row">
+        <div>
+          <h1>Give your place<br>a <em>story to tell.</em></h1>
+          <p>Share the details, welcome someone new, and let your space become part of their journey.</p>
+        </div>
+        <div class="new-listing-page__intro-note">
+          <span>OPEN YOUR DOOR</span>
+          <strong>To a new<br>possibility.</strong>
+        </div>
+      </div>
+
+      <div class="new-listing-page__rule"></div>
+      <div class="new-listing-page__meta">
+        <span>GOOD PLACES DESERVE TO BE DISCOVERED.</span>
+        <span>01 — CREATE A LISTING</span>
+      </div>
+    </section>
+
+    <section class="new-listing-form-section">
+      <div class="new-listing-form-section__heading">
+        <span class="new-listing-page__section-kicker">THE DETAILS</span>
+        <h2>Tell us about your place.</h2>
+        <p>A few details are all it takes to help travellers picture their next stay.</p>
+      </div>
+
+      <form method="POST" action="/listings" novalidate class="needs-validation new-listing-form" enctype="multipart/form-data">
+
+        <div class="new-listing-form__field new-listing-form__field--wide">
+          <label for="title">Listing title <span>*</span></label>
+          <input id="title" name="listing[title]" placeholder="e.g. A quiet cabin in the mountains" type="text" class="form-control" required>
+          <div class="valid-feedback">Looks good.</div>
+          <div class="invalid-feedback">Please enter a title.</div>
+        </div>
+
+        <div class="new-listing-form__field">
+          <label for="price">Price per night <span>*</span></label>
+          <div class="new-listing-form__input-prefix">
+            <span>₹</span>
+            <input id="price" name="listing[price]" placeholder="Enter amount" class="form-control" type="number" min="0" required>
           </div>
+          <div class="valid-feedback">Looks good.</div>
+          <div class="invalid-feedback">Please enter a valid price.</div>
+        </div>
 
-          <div class="mb-3 col-md-4">
-            <label for="price" class="form-lable">Price</label>
-            &#8377<input name="listing[price]" placeholder="-/-" class="form-control" type="number" required>
-            <div class="valid-feedback">Good</div>
-            <div class="invalid-feedback">Please Entre the Price</div>
+        <div class="new-listing-form__field new-listing-form__field--wide">
+          <label for="description">Description <span>*</span></label>
+          <textarea id="description" name="listing[description]" placeholder="What makes your place special? Tell travellers what they can expect..." class="form-control" rows="5" required></textarea>
+          <div class="valid-feedback">Looks good.</div>
+          <div class="invalid-feedback">Please add a description.</div>
+        </div>
+
+        <div class="new-listing-form__field new-listing-form__field--wide">
+          <label for="image">Cover image</label>
+          <div class="new-listing-form__upload">
+            <i class="fa-regular fa-image"></i>
+            <div>
+              <strong>Choose an image of your place</strong>
+              <span>Use a clear photo that helps guests imagine being there.</span>
+            </div>
+            <input id="image" name="listing[image]" type="file" class="form-control" accept="image/*">
           </div>
+          <div class="valid-feedback">Image selected.</div>
+          <div class="invalid-feedback">Please choose an image.</div>
         </div>
 
-        <div class="mb-3">
-          <label for="description" class="form-lable">Description</label>
-          <textarea name="listing[description]" placeholder="Write here..." class="form-control" required></textarea>
-          <div class="valid-feedback">Good</div>
-          <div class="invalid-feedback">Please Entre add a description</div>
+        <div class="new-listing-form__field">
+          <label for="location">Location <span>*</span></label>
+          <input id="location" name="listing[location]" placeholder="City, area or region" type="text" class="form-control" required>
+          <div class="valid-feedback">Looks good.</div>
+          <div class="invalid-feedback">Please enter the location.</div>
         </div>
 
-        <div class="mb-3">
-          <label for="image" class="form-lable">Upload Image</label>
-          <input name="listing[image]" type="file" class="form-control" >
-           <div class="valid-feedback">Good</div>
-            <div class="invalid-feedback">Please Upload the Image</div>
+        <div class="new-listing-form__field">
+          <label for="country">Country <span>*</span></label>
+          <input id="country" name="listing[country]" placeholder="Enter country name" type="text" class="form-control" required>
+          <div class="valid-feedback">Looks good.</div>
+          <div class="invalid-feedback">Please enter a country.</div>
         </div>
 
-        <div class="row">
-          <div class="mb-3 col-md-8">
-            <label for="location" class="form-lable">Location</label>
-            <input name="listing[location]" placeholder="Enter location" type="text" class="form-control" required>
-            <div class="valid-feedback">Good</div>
-            <div class="invalid-feedback">Please Entre the location</div>
-          </div>
+        <div class="new-listing-form__actions">
+          <button type="submit" class="new-listing-page__button new-listing-page__button--primary">
+            Publish listing <i class="fa-solid fa-arrow-right"></i>
+          </button>
+          <a href="/listings" class="new-listing-page__button new-listing-page__button--cancel">
+            Cancel
+          </a>
+          <span>Your listing can be edited later.</span>
+        </div>
+      </form>
+    </section>
 
-          <div class="mb-3 col-md-4">
-            <label for="country" class="form-lable">Country</label>
-            <input name="listing[country]" placeholder="Enter country name" type="text" class="form-control" required>
-            <div class="valid-feedback">Good</div>
-            <div class="invalid-feedback">Please Entre a Country</div>
-          </div>
-        </div>
-        <br>
-        <div class="btns">
-          <button class="btn btn-dark add-btn">Add</button>
-          <a href="/listings" class="btn cancel-btn">Cancel</a>
-        </div>
-      </form><br>
+    <div class="new-listing-page__bottom">
+      <span>GOOD PLACES. BETTER STORIES.</span>
+      <span>WANDERLUST ©</span>
     </div>
   </div>
-</body>
+</main>

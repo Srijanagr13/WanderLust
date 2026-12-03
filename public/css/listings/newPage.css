@@ -1,0 +1,444 @@
+/* Wanderlust create-listing page — matching the homepage, index and show pages.
+   Scoped to .new-listing-page to avoid affecting other forms. */
+
+.new-listing-page {
+  --nl-ink: #1d2925;
+  --nl-muted: #718078;
+  --nl-green: #315b4c;
+  --nl-green-dark: #1e3b31;
+  --nl-paper: #f3f1e9;
+  --nl-line: rgba(29, 41, 37, .17);
+  width: 100%;
+  color: var(--nl-ink);
+  background: #fff;
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+}
+
+.new-listing-page *,
+.new-listing-page *::before,
+.new-listing-page *::after {
+  box-sizing: border-box;
+}
+
+.new-listing-page__container {
+  width: min(1120px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+.new-listing-page__topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 27px 0;
+  color: #829087;
+  font-size: .56rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+
+.new-listing-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--nl-green);
+  text-decoration: none;
+}
+
+.new-listing-page__back:hover {
+  color: var(--nl-green-dark);
+}
+
+.new-listing-page__intro {
+  padding: 53px 55px 25px;
+  background: var(--nl-green-dark);
+  color: #fff;
+}
+
+.new-listing-page__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #c6d4ca;
+  font-size: .58rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.new-listing-page__eyebrow span {
+  width: 25px;
+  height: 1px;
+  background: #b8c9bd;
+}
+
+.new-listing-page__intro-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 40px;
+  padding: 43px 0 54px;
+}
+
+.new-listing-page__intro h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(3rem, 6.8vw, 6rem);
+  line-height: .98;
+  letter-spacing: -.075em;
+  font-weight: 600;
+}
+
+.new-listing-page__intro h1 em {
+  color: #c7d7cc;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -.065em;
+}
+
+.new-listing-page__intro-row > div:first-child > p {
+  max-width: 570px;
+  margin: 23px 0 0;
+  color: #d1ddd5;
+  font-size: .88rem;
+  line-height: 1.9;
+}
+
+.new-listing-page__intro-note {
+  flex-shrink: 0;
+  padding: 0 0 5px 25px;
+  border-left: 1px solid rgba(255,255,255,.25);
+}
+
+.new-listing-page__intro-note span {
+  display: block;
+  margin-bottom: 12px;
+  color: #b8c9bd;
+  font-size: .52rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+
+.new-listing-page__intro-note strong {
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+.new-listing-page__rule {
+  height: 1px;
+  background: rgba(255,255,255,.24);
+}
+
+.new-listing-page__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 17px;
+  color: #c2d0c7;
+  font-size: .5rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+
+.new-listing-form-section {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 78px 0 85px;
+}
+
+.new-listing-page__section-kicker {
+  display: block;
+  margin-bottom: 13px;
+  color: #819087;
+  font-size: .58rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.new-listing-form-section__heading {
+  margin-bottom: 36px;
+}
+
+.new-listing-form-section__heading h2 {
+  margin: 0;
+  color: var(--nl-ink);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -.06em;
+  font-weight: 600;
+}
+
+.new-listing-form-section__heading p {
+  margin: 13px 0 0;
+  color: var(--nl-muted);
+  font-size: .84rem;
+  line-height: 1.8;
+}
+
+.new-listing-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px 22px;
+}
+
+.new-listing-form__field {
+  min-width: 0;
+}
+
+.new-listing-form__field--wide {
+  grid-column: 1 / -1;
+}
+
+.new-listing-form__field > label {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--nl-ink);
+  font-size: .74rem;
+  font-weight: 800;
+}
+
+.new-listing-form__field > label span {
+  color: #a8473d;
+}
+
+.new-listing-form .form-control {
+  min-height: 49px;
+  padding: 13px 15px;
+  border: 1px solid #d9dfd8;
+  border-radius: 0;
+  background: #fff;
+  color: var(--nl-ink);
+  box-shadow: none;
+  font-family: inherit;
+  font-size: .81rem;
+}
+
+.new-listing-form .form-control::placeholder {
+  color: #a0aaa2;
+  opacity: 1;
+}
+
+.new-listing-form .form-control:focus {
+  border-color: var(--nl-green);
+  box-shadow: 0 0 0 3px rgba(49, 91, 76, .1);
+}
+
+.new-listing-form textarea.form-control {
+  min-height: 145px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.new-listing-form__input-prefix {
+  position: relative;
+}
+
+.new-listing-form__input-prefix > span {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 15px;
+  color: var(--nl-green);
+  font-size: .9rem;
+  font-weight: 800;
+  transform: translateY(-50%);
+}
+
+.new-listing-form__input-prefix .form-control {
+  padding-left: 36px;
+}
+
+.new-listing-form__upload {
+  position: relative;
+  display: flex;
+  min-height: 90px;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border: 1px dashed #b9c6bc;
+  background: var(--nl-paper);
+}
+
+.new-listing-form__upload > i {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  place-items: center;
+  background: #dce5dd;
+  color: var(--nl-green);
+  font-size: 1.1rem;
+}
+
+.new-listing-form__upload > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.new-listing-form__upload strong {
+  color: var(--nl-ink);
+  font-size: .76rem;
+}
+
+.new-listing-form__upload span {
+  color: var(--nl-muted);
+  font-size: .68rem;
+  line-height: 1.5;
+}
+
+.new-listing-form__upload input[type="file"] {
+  max-width: 245px;
+  min-height: auto;
+  padding: 7px;
+  border: 0;
+  background: transparent;
+  font-size: .68rem;
+}
+
+.new-listing-form__actions {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 9px;
+  padding-top: 25px;
+  border-top: 1px solid var(--nl-line);
+}
+
+.new-listing-page__button {
+  display: inline-flex;
+  min-height: 47px;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  padding: 13px 20px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  font-family: inherit;
+  font-size: .72rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.new-listing-page__button--primary {
+  background: var(--nl-green);
+  color: #fff;
+}
+
+.new-listing-page__button--primary:hover {
+  background: var(--nl-green-dark);
+  color: #fff;
+}
+
+.new-listing-page__button--cancel {
+  border-color: #cbd3cc;
+  background: transparent;
+  color: var(--nl-ink);
+}
+
+.new-listing-page__button--cancel:hover {
+  border-color: var(--nl-green);
+  color: var(--nl-green);
+}
+
+.new-listing-form__actions > span {
+  margin-left: auto;
+  color: #89958d;
+  font-size: .68rem;
+}
+
+.new-listing-page__bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0 24px;
+  border-top: 1px solid var(--nl-line);
+  color: #89958d;
+  font-size: .53rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+
+@media (max-width: 767.98px) {
+  .new-listing-page__container {
+    width: calc(100% - 36px);
+  }
+
+  .new-listing-page__topline {
+    padding: 21px 0;
+  }
+
+  .new-listing-page__intro {
+    padding: 36px 24px 20px;
+  }
+
+  .new-listing-page__intro-row {
+    align-items: start;
+    flex-direction: column;
+    gap: 28px;
+    padding: 34px 0 38px;
+  }
+
+  .new-listing-page__intro h1 {
+    font-size: clamp(2.8rem, 12vw, 4.5rem);
+  }
+
+  .new-listing-page__intro-row > div:first-child > p {
+    font-size: .8rem;
+  }
+
+  .new-listing-page__intro-note {
+    padding-left: 15px;
+  }
+
+  .new-listing-page__meta {
+    font-size: .43rem;
+    letter-spacing: .08em;
+  }
+
+  .new-listing-form-section {
+    padding: 55px 0 65px;
+  }
+
+  .new-listing-form {
+    grid-template-columns: 1fr;
+    gap: 21px;
+  }
+
+  .new-listing-form__field--wide,
+  .new-listing-form__actions {
+    grid-column: auto;
+  }
+
+  .new-listing-form__upload {
+    align-items: start;
+    flex-wrap: wrap;
+  }
+
+  .new-listing-form__upload input[type="file"] {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .new-listing-form__actions > span {
+    width: 100%;
+    margin: 3px 0 0;
+  }
+
+  .new-listing-page__bottom {
+    font-size: .44rem;
+    letter-spacing: .08em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .new-listing-page__button {
+    transition: none;
+  }
+}

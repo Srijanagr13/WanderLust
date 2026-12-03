@@ -1,0 +1,164 @@
+/* Wanderlust navigation */
+.wander-navbar {
+  --wander-green: #294d40;
+  --wander-green-dark: #1e3b31;
+  --wander-cream: #f3f1e9;
+  min-height: 86px;
+  padding: 0;
+  margin: 0 0 0;
+  background: var(--wander-cream);
+  border-bottom: 1px solid #D2DDD2(41, 77, 64, .14);
+  z-index: 1030;
+}
+
+.wander-navbar__inner {
+  min-height: 86px;
+  padding: 0 clamp(18px, 3.2vw, 54px);
+}
+
+.wander-navbar .wander-navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 0;
+  color: var(--wander-green-dark);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -.055em;
+}
+
+.wander-navbar__brand i {
+  color: #688675;
+  font-size: 22px;
+}
+
+.wander-navbar .navbar-nav {
+  align-items: center;
+}
+
+.wander-navbar__links {
+  gap: clamp(12px, 2vw, 28px);
+  margin-left: clamp(28px, 4vw, 64px);
+}
+
+.wander-navbar .nav-link,
+.wander-navbar .logout-btn {
+  position: relative;
+  padding: 10px 2px;
+  border: 0;
+  color: #68756c;
+  background: transparent;
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.wander-navbar .nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+  left: 0;
+  height: 1px;
+  background: var(--wander-green);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .2s ease;
+}
+
+.wander-navbar .nav-link:hover,
+.wander-navbar .nav-link:focus,
+.wander-navbar .logout-btn:hover {
+  color: var(--wander-green-dark);
+}
+
+.wander-navbar .nav-link:hover::after,
+.wander-navbar .nav-link:focus::after {
+  transform: scaleX(1);
+}
+
+.wander-navbar__account {
+  gap: 22px;
+}
+
+.wander-navbar .wander-navbar__signup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  border: 1px solid rgba(41, 77, 64, .3);
+  border-radius: 5px;
+  color: var(--wander-green-dark);
+}
+
+.wander-navbar .wander-navbar__signup::after {
+  display: none;
+}
+
+.wander-navbar .wander-navbar__signup:hover {
+  border-color: var(--wander-green);
+  background: var(--wander-green);
+  color: #fff;
+}
+
+.wander-navbar .logout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+}
+
+.wander-navbar .logout-btn::after {
+  display: none;
+}
+
+.wander-navbar__toggler {
+  border-color: rgba(41, 77, 64, .25);
+  box-shadow: none !important;
+}
+
+.wander-navbar__toggler:focus {
+  box-shadow: 0 0 0 3px rgba(41, 77, 64, .12) !important;
+}
+
+@media (max-width: 767.98px) {
+  .wander-navbar,
+  .wander-navbar__inner {
+    min-height: 72px;
+  }
+
+  .wander-navbar__links {
+    align-items: stretch !important;
+    gap: 2px;
+    margin: 12px 0 4px;
+  }
+
+  .wander-navbar__account {
+    align-items: stretch !important;
+    gap: 5px;
+    margin: 4px 0 14px;
+  }
+
+  .wander-navbar .nav-link {
+    padding: 10px 2px;
+  }
+
+  .wander-navbar .wander-navbar__signup {
+    align-self: flex-start;
+    padding: 9px 13px;
+  }
+
+  .wander-navbar .logout-btn {
+    padding-left: 2px;
+  }
+}
+
+
+/* Former global navbar layout rule, now scoped to the Wanderlust navbar. */
+.wander-navbar {
+  height: auto;
+  box-shadow: none !important;
+}

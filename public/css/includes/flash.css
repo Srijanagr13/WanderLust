@@ -1,0 +1,183 @@
+/* =========================================================
+   Wanderlust flash messages
+   Fixed overlay: does not push or shift page content.
+   Requires Bootstrap's alert JavaScript for dismissal.
+   ========================================================= */
+
+.wander-flash {
+  --flash-accent: #315b4c;
+  --flash-bg: #edf3ee;
+  --flash-border: #cbd9cf;
+
+  position: fixed !important;
+  top: 105px !important;
+  left: 50% !important;
+  z-index: 2000 !important;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  width: min(560px, calc(100% - 36px)) !important;
+  min-height: 62px;
+  margin: 0 !important;
+  padding: 14px 52px 14px 18px;
+
+  transform: translateX(-50%) !important;
+
+  border: 1px solid var(--flash-border) !important;
+  border-left: 4px solid var(--flash-accent) !important;
+  border-radius: 9px !important;
+
+  background-color: var(--flash-bg) !important;
+  color: #233b32 !important;
+
+  box-shadow: 0 8px 28px rgba(29, 41, 37, 0.14) !important;
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  opacity: 1;
+
+  animation: wander-flash-enter 0.25s ease-out both;
+  pointer-events: auto;
+}
+
+/* Success message */
+.wander-flash--success {
+  --flash-accent: #315b4c;
+  --flash-bg: #edf3ee;
+  --flash-border: #cbd9cf;
+
+  background-color: #edf3ee !important;
+  border-color: #cbd9cf !important;
+  border-left-color: #315b4c !important;
+  color: #233b32 !important;
+}
+
+/* Error message */
+.wander-flash--error {
+  --flash-accent: #a34d45;
+  --flash-bg: #fbefed;
+  --flash-border: #e8c9c5;
+
+  background-color: #fbefed !important;
+  border-color: #e8c9c5 !important;
+  border-left-color: #a34d45 !important;
+  color: #63352f !important;
+}
+
+/* Status icon */
+.wander-flash__icon {
+  display: grid;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+
+  border: 1px solid currentColor;
+  border-radius: 50%;
+
+  color: var(--flash-accent);
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Message text */
+.wander-flash__message {
+  margin: 0;
+  color: inherit;
+  font-size: 0.84rem;
+  font-weight: 650;
+  line-height: 1.55;
+}
+
+/* Close button */
+.wander-flash__close {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+
+  display: grid;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  place-items: center;
+
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+
+  background: transparent;
+  color: #718078;
+  cursor: pointer;
+
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.wander-flash__close span {
+  font-family: Arial, sans-serif;
+  font-size: 1.55rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.wander-flash__close:hover {
+  background: rgba(29, 41, 37, 0.08);
+  color: #1d2925;
+}
+
+.wander-flash--error .wander-flash__close:hover {
+  background: rgba(163, 77, 69, 0.1);
+  color: #7b3932;
+}
+
+/* Bootstrap fade/dismiss transition.
+   Keep the X-axis centering while Bootstrap removes .show. */
+.wander-flash.fade {
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.wander-flash.fade:not(.show) {
+  opacity: 0 !important;
+  visibility: hidden;
+  transform: translateX(-50%) !important;
+  pointer-events: none;
+}
+
+/* Entry animation keeps the message centered. */
+@keyframes wander-flash-enter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Smaller screens */
+@media (max-width: 575.98px) {
+  .wander-flash {
+    top: 88px !important;
+    width: calc(100% - 28px) !important;
+    min-height: 56px;
+    padding: 12px 46px 12px 13px;
+    gap: 10px;
+  }
+
+  .wander-flash__message {
+    font-size: 0.78rem;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .wander-flash {
+    animation: none;
+  }
+
+  .wander-flash.fade {
+    transition: none;
+  }
+}

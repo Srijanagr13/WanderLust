@@ -1,64 +1,125 @@
 <% layout('/layouts/boilerplate.ejs') %>
-<div class="row mt-3 ">
-  <div class="col-8 offset-2">
-    <h3>Edit Your Listing</h3>
-    <br>
-    <form method="POST" action="/listings/<%=listing._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
+<link rel="stylesheet" href="/css/listings/editPage.css">
 
-      <div class="row mb-3">
-        <div class="col-md-9">
-          <label for="title" class="form-lable">Title</label>
-          <input name="listing[title]" value="<%=listing.title %>" class="form-control" required>
-          <div class="valid-feedback">Good</div>
-          <div class="invalid-feedback">This cannot be empty</div>
+<main class="edit-listing-page">
+  <div class="edit-listing-page__container">
+
+    <div class="edit-listing-page__topline">
+      <a href="/listings/<%= listing._id %>" class="edit-listing-page__back">
+        <i class="fa-solid fa-arrow-left"></i> BACK TO YOUR LISTING
+      </a>
+      <span>W / HOST</span>
+    </div>
+
+    <section class="edit-listing-page__intro">
+      <div class="edit-listing-page__eyebrow">
+        <span></span> KEEP YOUR SPACE UP TO DATE
+      </div>
+
+      <div class="edit-listing-page__intro-row">
+        <div>
+          <h1>Every detail<br>makes a <em>difference.</em></h1>
+          <p>Refresh your listing, update the details and keep your place ready for its next story.</p>
         </div>
-
-        <div class="col-md-3">
-          <label for="price" class="form-lable">Price</label>
-          <input name="listing[price]" value="<%=listing.price %>" class="form-control" required>
-          <div class="valid-feedback">Good</div>
-          <div class="invalid-feedback">Please Entre a valid price</div>
-        </div>
-      </div>
-
-      <div class="mb-3">
-        <label for="description" class="form-lable">Description</label>
-        <textarea name="listing[description]" class="form-control" required><%=listing.description %></textarea>
-        <div class="valid-feedback">Good</div>
-        <div class="invalid-feedback">This cannot be empty</div>
-      </div>
-
-      <div class="mb-3 ">
-        Original image<br>
-        <img src="<%=originalImageUrl %>" class="w-50">
-      </div>
-
-      <div class="mb-3">
-        <label for="image" class="form-lable" required>Image URL</label>
-        <input name="listing[image]" type="file" value="<%=listing.image.filename %>" class="form-control">
-      </div>
-
-      <div class="row mb-3">
-        <div class="col-md-9">
-          <label for="location" class="form-lable">Location</label>
-          <input name="listing[location]" value="<%=listing.location %>" class="form-control" required>
-          <div class="valid-feedback">Good</div>
-          <div class="invalid-feedback">Location is needed</div>
-        </div>
-
-        <div class="col-md-3">
-          <label for="country" class="form-lable">Country</label>
-          <input name="listing[country]" value="<%=listing.country %>" class="form-control" required>
-          <div class="valid-feedback">Good</div>
-          <div class="invalid-feedback">Country name needed</div>
+        <div class="edit-listing-page__intro-note">
+          <span>YOUR SPACE</span>
+          <strong>Your story.<br>Your way.</strong>
         </div>
       </div>
-      <br>
+
+      <div class="edit-listing-page__rule"></div>
+      <div class="edit-listing-page__meta">
+        <span>MAKE EVERY DETAIL COUNT.</span>
+        <span>02 — EDIT YOUR LISTING</span>
+      </div>
+    </section>
+
+    <section class="edit-listing-form-section">
+      <div class="edit-listing-form-section__heading">
+        <span class="edit-listing-page__section-kicker">LISTING DETAILS</span>
+        <h2>Make it just right.</h2>
+        <p>Change the information below. Your existing listing details are already filled in.</p>
+      </div>
+
+      <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation edit-listing-form" enctype="multipart/form-data">
+
+        <div class="edit-listing-form__field edit-listing-form__field--wide">
+          <label for="title">Listing title <span>*</span></label>
+          <input id="title" name="listing[title]" value="<%= listing.title %>" placeholder="Enter listing title" type="text" class="form-control" required>
+          <div class="valid-feedback">Looks good.</div>
+          <div class="invalid-feedback">Please enter a title.</div>
+        </div>
+
+        <div class="edit-listing-form__field">
+          <label for="price">Price per night <span>*</span></label>
+          <div class="edit-listing-form__input-prefix">
+            <span>₹</span>
+            <input id="price" name="listing[price]" value="<%= listing.price %>" placeholder="Enter amount" class="form-control" type="number" min="0" required>
+          </div>
+          <div class="valid-feedback">Looks good.</div>
+          <div class="invalid-feedback">Please enter a valid price.</div>
+        </div>
+
+        <div class="edit-listing-form__field edit-listing-form__field--wide">
+          <label for="description">Description <span>*</span></label>
+          <textarea id="description" name="listing[description]" placeholder="Describe your place..." class="form-control" rows="5" required><%= listing.description %></textarea>
+          <div class="valid-feedback">Looks good.</div>
+          <div class="invalid-feedback">Please add a description.</div>
+        </div>
+
+        <div class="edit-listing-form__field edit-listing-form__field--wide">
+          <label>Current cover image</label>
+          <div class="edit-listing-form__current-image">
+            <img src="<%= originalImageUrl %>" alt="Current listing cover image">
+            <div>
+              <span class="edit-listing-form__image-kicker">CURRENT IMAGE</span>
+              <strong>Your listing's existing cover photo</strong>
+              <p>Leave the upload field empty to keep this image.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="edit-listing-form__field edit-listing-form__field--wide">
+          <label for="image">Replace cover image <span class="edit-listing-form__optional">(optional)</span></label>
+          <div class="edit-listing-form__upload">
+            <i class="fa-regular fa-image"></i>
+            <div>
+              <strong>Choose a new image</strong>
+              <span>Only select a file if you want to replace the current photo.</span>
+            </div>
+            <input id="image" name="listing[image]" type="file" class="form-control" accept="image/*">
+          </div>
+        </div>
+
+        <div class="edit-listing-form__field">
+          <label for="location">Location <span>*</span></label>
+          <input id="location" name="listing[location]" value="<%= listing.location %>" placeholder="City, area or region" type="text" class="form-control" required>
+          <div class="valid-feedback">Looks good.</div>
+          <div class="invalid-feedback">Please enter the location.</div>
+        </div>
+
+        <div class="edit-listing-form__field">
+          <label for="country">Country <span>*</span></label>
+          <input id="country" name="listing[country]" value="<%= listing.country %>" placeholder="Enter country name" type="text" class="form-control" required>
+          <div class="valid-feedback">Looks good.</div>
+          <div class="invalid-feedback">Please enter a country.</div>
+        </div>
+
+        <div class="edit-listing-form__actions">
+          <button type="submit" class="edit-listing-page__button edit-listing-page__button--primary">
+            Save changes <i class="fa-solid fa-arrow-right"></i>
+          </button>
+          <a href="/listings/<%= listing._id %>" class="edit-listing-page__button edit-listing-page__button--cancel">
+            Cancel
+          </a>
+          <span>Your changes will update this listing.</span>
+        </div>
+      </form>
+    </section>
+
+    <div class="edit-listing-page__bottom">
+      <span>GOOD PLACES. BETTER STORIES.</span>
+      <span>WANDERLUST ©</span>
+    </div>
   </div>
-</div>
-<div class="btns">
-  <button class=" btn apply-btn btn-dark offset-2">Apply</button>
-  <a href="/listings/<%= listing._id %>" class="btn cancel-btn">Cancel</a>
-</div>
-</form>
-<br></br>
+</main>

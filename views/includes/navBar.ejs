@@ -1,34 +1,43 @@
-<link rel="stylesheet" href="/css/navBar.css">
+<link rel="stylesheet" href="/css/includes/navBar.css">
 
-<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top mb-2">
-  <div class="container-fluid ms-1">
-    <a class="navbar-brand" href="/"><i class="fa-regular fa-compass"></i> <b class="ms-1">Wanderlust</b></a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+<nav class="navbar navbar-expand-md wander-navbar sticky-top">
+  <div class="container-fluid wander-navbar__inner">
+    <a class="navbar-brand wander-navbar__brand" href="/">
+      <i class="fa-regular fa-compass" aria-hidden="true"></i>
+      <span>Wanderlust</span>
+    </a>
+
+    <button
+      class="navbar-toggler wander-navbar__toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNavAltMarkup"
+      aria-controls="navbarNavAltMarkup"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <div class="collapse navbar-collapse listing-links" id="navbarNavAltMarkup">
-      <div class="navbar-nav">
-        <!-- <a class="nav-link" href="/wanderlust">Home</a> -->
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav wander-navbar__links">
         <a class="nav-link" href="/listings">Explore</a>
-        <a class="nav-link " href="/listings/new">Add new listing</a>
-
+        <a class="nav-link" href="/listings/new">Add new listing</a>
       </div>
 
-      <div id="login-btns" class="navbar-nav ms-auto">
-
+      <div id="login-btns" class="navbar-nav ms-auto wander-navbar__account">
         <% if(!currUser){ %>
-        <a class="nav-link" href="/login"><b>Login</b></a>
-        <a class="nav-link" href="/signup"><b>Signup</b></a>
-        <% }%>
-        <% if(currUser){  %>
-        <form action="/logout" method="Post" class="d-inline">
-          <button type="submit" class="nav-link btn btn-link logout-btn">
-            <b>Logout</b> <i class="fa-solid fa-arrow-right-from-bracket"></i>
-          </button>
-        </form>
+          <a class="nav-link" href="/login">Login</a>
+          <a class="nav-link wander-navbar__signup" href="/signup">Sign up <span aria-hidden="true">↗</span></a>
         <% } %>
 
+        <% if(currUser){ %>
+          <form action="/logout" method="POST" class="d-inline">
+            <button type="submit" class="nav-link btn btn-link logout-btn">
+              Logout <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+            </button>
+          </form>
+        <% } %>
       </div>
     </div>
   </div>

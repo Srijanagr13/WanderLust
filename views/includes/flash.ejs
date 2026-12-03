@@ -1,14 +1,20 @@
-<% if(success && success.length){ %>
-<div class="alert alert-success alert-dismissible fade show col-4 offset-4 mt-1 text-center" role="alert">
-  <h6><%= success %></h6>
-  <button class="btn-close" data-bs-dismiss="alert" arial-label="Close"></button>
+<% if (success && success.length) { %>
+
+<div class="alert wander-flash wander-flash--success alert-dismissible fade show" role="status" aria-live="polite">
+  <span class="wander-flash__icon" aria-hidden="true">✓</span>
+  <p class="wander-flash__message"><%= success %></p>
+  <button type="button" class="wander-flash__close" data-bs-dismiss="alert" aria-label="Close">
+    <span aria-hidden="true">×</span>
+  </button>
 </div>
 <% } %>
 
-<% if(error && error.length){ %>
-<div class="alert alert-danger alert-dismissible fade show col-4 offset-4 mt-1 text-center" role="alert">
-  <h6><%= error %></h6>
-  <button class="btn-close" data-bs-dismiss="alert" arial-label="Close"></button>
+<% if (error && error.length) { %>
+<div class="alert wander-flash wander-flash--error alert-dismissible fade show" role="alert" aria-live="assertive">
+  <span class="wander-flash__icon" aria-hidden="true">!</span>
+  <p class="wander-flash__message"><%= error %></p>
+  <button type="button" class="wander-flash__close" data-bs-dismiss="alert" aria-label="Close">
+    <span aria-hidden="true">×</span>
+  </button>
 </div>
 <% } %>
-
