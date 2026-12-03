@@ -1,4 +1,4 @@
-if (process.env.NODE_ENV != "production") {
+if (process.env.NODE_ENV != "Production") {
   require("dotenv").config();
 }
 
@@ -87,10 +87,13 @@ app.use((req, res, next) => {
   res.locals.currUser = req.user;
   next();
 });
+app.get("/", (req, res) => {
+  res.redirect("/listings");
+});
 
-app.use("/wanderlust/listings", listingRouter);
-app.use("/wanderlust/listings/:id/review", reviewsRouter);
-app.use("/wanderlust", userRouter);
+app.use("/listings", listingRouter);
+app.use("/listings/:id/review", reviewsRouter);
+app.use("/", userRouter);
 
 /* route for invalid paths */
 app.all("/{*splat}", (req, res, next) => {

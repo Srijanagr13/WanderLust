@@ -33,11 +33,11 @@ module.exports.isLoggedIn = (req, res, next) => {
     if (req.method === "GET") {
       req.session.redirectUrl = req.originalUrl;
     } else {
-      req.session.redirectUrl = req.get("Referer") || "/wanderlust/listings";
+      req.session.redirectUrl = req.get("Referer") || "/listings";
     }
 
     req.flash("error", "Login to continue");
-    return res.redirect("/wanderlust/login");
+    return res.redirect("/login");
   }
 
   next();
@@ -56,7 +56,7 @@ module.exports.isOwner = async (req, res, next) => {
   let listing = await Listing.findById(id);
   if (!listing || !listing.owner.equals(res.locals.currUser._id)) {
     req.flash("error", "Yor are not permitted!!");
-    return res.redirect(`/wanderlust/listings/${id}`);
+    return res.redirect(`/listings/${id}`);
   }
   next();
 };
@@ -67,7 +67,7 @@ module.exports.isReviewAuthor = async (req, res, next) => {
   let review = await Review.findById(reviewId);
   if (!review || !review.author._id.equals(res.locals.currUser._id)) {
     req.flash("error", "Yor are not permitted!!");
-    return res.redirect(`/wanderlust/listings/${id}`);
+    return res.redirect(`/listings/${id}`);
   }
   next();
 };

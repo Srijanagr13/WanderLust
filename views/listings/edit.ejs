@@ -3,7 +3,7 @@
   <div class="col-8 offset-2">
     <h3>Edit Your Listing</h3>
     <br>
-    <form method="POST" action="/wanderlust/listings/<%=listing._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
+    <form method="POST" action="/listings/<%=listing._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
 
       <div class="row mb-3">
         <div class="col-md-9">
@@ -58,7 +58,7 @@
 </div>
 <div class="btns">
   <button class=" btn apply-btn btn-dark offset-2">Apply</button>
-  <a href="/wanderlust/listings/<%= listing._id %>" class="btn cancel-btn">Cancel</a>
+  <a href="/listings/<%= listing._id %>" class="btn cancel-btn">Cancel</a>
 </div>
 </form>
 <br></br>

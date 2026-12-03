@@ -10,7 +10,7 @@
     <% for(let listing of allListings){ %>
 
     <div class="col">
-      <a href="/wanderlust/listings/<%= listing._id %>" class="listing-link">
+      <a href="/listings/<%= listing._id %>" class="listing-link">
 
         <div class="card listing-card index-listing-card">
 
@@ -18,22 +18,16 @@
           <div class="card-img-overlay"></div>
 
           <div class="card-body">
-            <h5 class="card-title">
-              <%= listing.title %>
-            </h5>
+            <h5 class="card-title"><%= listing.title %></h5>
 
             <p class="card-text">
               <b>₹<%= listing.price.toLocaleString('en-IN') %></b>
               <span>/ night</span>
             </p>
           </div>
-
         </div>
-
       </a>
     </div>
-
     <% } %>
-
   </div>
 </div>

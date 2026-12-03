@@ -2,7 +2,7 @@
 
 <nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top mb-2">
   <div class="container-fluid ms-1">
-    <a class="navbar-brand" href="/wanderlust"><i class="fa-regular fa-compass"></i> <b class="ms-1">Wanderlust</b></a>
+    <a class="navbar-brand" href="/"><i class="fa-regular fa-compass"></i> <b class="ms-1">Wanderlust</b></a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -10,19 +10,19 @@
     <div class="collapse navbar-collapse listing-links" id="navbarNavAltMarkup">
       <div class="navbar-nav">
         <!-- <a class="nav-link" href="/wanderlust">Home</a> -->
-        <a class="nav-link" href="/wanderlust/listings">Explore</a>
-        <a class="nav-link " href="/wanderlust/listings/new">Add new listing</a>
+        <a class="nav-link" href="/listings">Explore</a>
+        <a class="nav-link " href="/listings/new">Add new listing</a>
 
       </div>
 
       <div id="login-btns" class="navbar-nav ms-auto">
 
         <% if(!currUser){ %>
-        <a class="nav-link" href="/wanderlust/login"><b>Login</b></a>
-        <a class="nav-link" href="/wanderlust/signup"><b>Signup</b></a>
+        <a class="nav-link" href="/login"><b>Login</b></a>
+        <a class="nav-link" href="/signup"><b>Signup</b></a>
         <% }%>
         <% if(currUser){  %>
-        <form action="/wanderlust/logout" method="Post" class="d-inline">
+        <form action="/logout" method="Post" class="d-inline">
           <button type="submit" class="nav-link btn btn-link logout-btn">
             <b>Logout</b> <i class="fa-solid fa-arrow-right-from-bracket"></i>
           </button>

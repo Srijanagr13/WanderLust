@@ -14,16 +14,16 @@ module.exports.signup=async (req, res, next) => {
           return next(err);
         }
         req.flash("success", "registration successful!");
-        res.redirect("/wanderlust/listings");
+        res.redirect("/listings");
       });
     } catch (err) {
       req.flash("error", err.message);
-      res.redirect("/wanderlust/signup");
+      res.redirect("/signup");
     }
   }
 
 module.exports.loginForm=(req, res) => {
-  if (req.query.returnTo && req.query.returnTo.startsWith("/wanderlust/listings/")) {
+  if (req.query.returnTo && req.query.returnTo.startsWith("/listings/")) {
     req.session.redirectUrl = req.query.returnTo;
   }
   res.render("users/login.ejs");
@@ -31,7 +31,7 @@ module.exports.loginForm=(req, res) => {
 
 module.exports.login=async (req, res) => {
     req.flash("success", "successfully logged in to Wanderlust!");
-    let redirectUrl = res.locals.redirectUrl || "/wanderlust/listings";
+    let redirectUrl = res.locals.redirectUrl || "/listings";
     res.redirect(redirectUrl);
   }
 
@@ -41,6 +41,6 @@ module.exports.logout=(req, res, next) => {
       next(err);
     }
     req.flash("success", "successfully logged out!");
-    res.redirect("/wanderlust/listings");
+    res.redirect("/listings");
   });
 }

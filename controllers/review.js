@@ -12,7 +12,7 @@ module.exports.addReview = async (req, res) => {
   await listing.save();
   console.log("new review added");
   req.flash("success", "New Review Added!");
-  res.redirect(`/wanderlust/listings/${id}`);
+  res.redirect(`/listings/${id}`);
 };
 
 module.exports.deleteReview = async (req, res) => {
@@ -20,5 +20,5 @@ module.exports.deleteReview = async (req, res) => {
   await Listing.findByIdAndUpdate(id, { $pull: { reviews: reviewId } });
   await Review.findByIdAndDelete(reviewId);
   req.flash("success", "Review Deleted!");
-  res.redirect(`/wanderlust/listings/${id}`);
+  res.redirect(`/listings/${id}`);
 };

@@ -19,7 +19,7 @@ router.post(
   "/login",
   saveRedirectUrl,
   passport.authenticate("local", {
-    failureRedirect: "/wanderlust/login",
+    failureRedirect: "/login",
     failureFlash: true,
   }),
   wrapAsync(userController.login),
