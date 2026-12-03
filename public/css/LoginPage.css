@@ -68,29 +68,34 @@
 .password-toggle:hover {
   color: #212529;
 }
+
 .login-card h2.signup-title,
 .login-card h2.login-title {
   margin-bottom: 5px !important;
 }
 
+.signup-btn {
+  width: 83% !important;
+}
+
 @media (max-width: 767px) {
   .row.mt-5 > .col-4.offset-4 {
-    flex: 0 0 100%;
-    width: 100%;
-    max-width: 100%;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
     margin-left: 0;
     padding-left: 20px;
     padding-right: 20px;
   }
 
   .login-card {
-    width: 85%;
+    width: 85% !important;
     min-height: 350px;
     margin: auto;
   }
 
   .login-card .card-body {
-    padding: 25px 20px;
+    padding: 25px 20px !important;
   }
 
   .login-card h2 {
@@ -105,7 +110,7 @@
   }
 
   .login-card .form-control {
-    height: 45px;
+    height: 45px !important;
   }
 
   .login-card .btn.offset-2 {
