@@ -26,6 +26,16 @@
       </div>
 
       <div id="login-btns" class="navbar-nav ms-auto wander-navbar__account">
+        <button
+          type="button"
+          id="themeToggle"
+          class="theme-toggle"
+          aria-label="Switch to dark mode"
+          title="Switch theme"
+        >
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+
         <% if(!currUser){ %>
           <a class="nav-link" href="/login">Login</a>
           <a class="nav-link wander-navbar__signup" href="/signup">Sign up <span aria-hidden="true">↗</span></a>

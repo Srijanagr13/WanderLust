@@ -1,0 +1,120 @@
+<% layout('/layouts/boilerplate.ejs') %>
+
+<style>
+  .wander-error {
+    min-height: 65vh;
+    background: #111111;
+    color: #edf1eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+  }
+
+  .wander-error-content {
+    max-width: 700px;
+  }
+
+  .wander-error-code {
+    font-size: clamp(100px, 20vw, 190px);
+    line-height: 0.9;
+    font-weight: 700;
+    letter-spacing: -12px;
+    color: #dce7dc;
+    margin-bottom: 30px;
+  }
+
+  .wander-error-kicker {
+    color: #91b6a3;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-bottom: 22px;
+  }
+
+  .wander-error h2 {
+    font-size: clamp(32px, 5vw, 54px);
+    font-weight: 600;
+    letter-spacing: -2px;
+    margin-bottom: 18px;
+  }
+
+  .wander-error p {
+    color: #aebdb4;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+
+  .wander-error-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 35px;
+    background: #dce7dc;
+    color: #193c30;
+    padding: 17px 25px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s ease;
+  }
+
+  .wander-error-btn:hover {
+    background: #91b6a3;
+    color: #111;
+    transform: translateY(-3px);
+  }
+
+  .wander-error-bottom {
+    margin-top: 75px;
+    padding-top: 20px;
+    border-top: 1px solid #303b34;
+    display: flex;
+    justify-content: space-between;
+    color: #91b6a3;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+  }
+
+  @media(max-width: 576px) {
+    .wander-error-code {
+      letter-spacing: -6px;
+    }
+
+    .wander-error-bottom {
+      gap: 15px;
+      flex-direction: column;
+    }
+  }
+</style>
+
+<main class="wander-error">
+  <div class="wander-error-content">
+
+    <div class="wander-error-kicker">
+      WANDERLUST · THE WORLD IS WAITING
+    </div>
+
+    <div class="wander-error-code"><%=statusCode%></div>
+
+    <h2>Looks like you've wandered off the map.</h2>
+
+    <p>
+      <%= message %>
+      <br>
+      The place you're looking for isn't here.
+      Let's get you back on track.
+    </p>
+
+    <a href="/listings" class="wander-error-btn">
+      Back to Explore <span>→</span>
+    </a>
+
+    <div class="wander-error-bottom">
+      <span>GOOD PLACES. BETTER STORIES.</span>
+      <span>WANDERLUST ©</span>
+    </div>
+
+  </div>
+</main>

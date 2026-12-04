@@ -56,7 +56,7 @@ body:has(.auth-page) .wander-footer {
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 10px;
+  /* gap: 10px; */
 }
 
 .auth-brand {
@@ -77,7 +77,7 @@ body:has(.auth-page) .wander-footer {
 }
 
 .auth-brand:hover {
-  /* color: var(--auth-green); */
+  color: #869f91;
 }
 
 /* Full-screen split layout: green and white each take exactly half */
@@ -97,6 +97,9 @@ body:has(.auth-page) .wander-footer {
 
 /* Left editorial panel */
 .auth-visual {
+  /* position: relative; */
+  overflow: hidden;
+
   position: relative;
   display: flex;
   flex-direction: column;
@@ -458,7 +461,7 @@ body:has(.auth-page) .wander-footer {
   .auth-form {
     gap: 12px;
   }
-  .brand{
+  .brand {
     margin-bottom: 15px !important;
   }
 }
@@ -505,7 +508,111 @@ body:has(.auth-page) .wander-footer {
     left: 22px;
     font-size: 22px;
   }
-   .auth-brand{
+  .auth-brand {
     margin-bottom: 20px !important;
-   }
+  }
+}
+
+/* =========================================================
+   DARK THEME
+   Follows the existing html[data-theme="dark"] theme switch.
+   Light mode keeps the original styles above unchanged.
+   ========================================================= */
+
+html[data-theme="dark"] .auth-page {
+  background: #111412;
+  color: #e8eee9;
+}
+
+html[data-theme="dark"] .auth-shell {
+  background: #111412;
+}
+
+/* Keep the left editorial panel deep green in both themes. */
+html[data-theme="dark"] .auth-visual {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(7, 18, 13, 0.22) 0%,
+      rgba(7, 18, 13, 0.88) 100%
+    ),
+    linear-gradient(135deg, #365c4b 0%, #203f33 54%, #142b22 100%);
+}
+
+/* Right-hand form panel */
+html[data-theme="dark"] .auth-panel {
+  background: #111412;
+}
+
+html[data-theme="dark"] .auth-kicker {
+  color: #9bb9a7;
+}
+
+html[data-theme="dark"] .auth-panel h2 {
+  color: #e8eee9;
+}
+
+html[data-theme="dark"] .auth-panel h2 em {
+  color: #9bb9a7;
+}
+
+html[data-theme="dark"] .auth-intro,
+html[data-theme="dark"] .auth-switch {
+  color: #a6b2aa;
+}
+
+/* Form labels and fields */
+html[data-theme="dark"] .auth-field label {
+  color: #d5dfd8;
+}
+
+html[data-theme="dark"] .auth-field .form-control {
+  border-color: #39483f;
+  background: #1a211d;
+  color: #e8eee9;
+}
+
+html[data-theme="dark"] .auth-field .form-control::placeholder {
+  color: #89968d;
+}
+
+html[data-theme="dark"] .auth-field .form-control:focus {
+  border-color: #83a992;
+  background: #1d2721;
+  box-shadow: 0 0 0 3px rgba(131, 169, 146, 0.15);
+}
+
+html[data-theme="dark"] .auth-page .password-toggle {
+  color: #a4b5a9;
+}
+
+html[data-theme="dark"] .auth-page .password-toggle:hover {
+  color: #d4e4d9;
+}
+
+/* Submit button and account-switch link */
+html[data-theme="dark"] .auth-submit {
+  background: #426f5d;
+  color: #fff;
+}
+
+html[data-theme="dark"] .auth-submit:hover {
+  background: #527f6b;
+}
+
+html[data-theme="dark"] .auth-switch a {
+  color: #a9cbb5;
+}
+
+html[data-theme="dark"] .auth-switch a:hover {
+  color: #d4e4d9;
+}
+
+/* Preserve readable browser autofill colors in dark mode. */
+html[data-theme="dark"] .auth-field .form-control:-webkit-autofill,
+html[data-theme="dark"] .auth-field .form-control:-webkit-autofill:hover,
+html[data-theme="dark"] .auth-field .form-control:-webkit-autofill:focus {
+  -webkit-text-fill-color: #e8eee9;
+  box-shadow: 0 0 0 1000px #1a211d inset;
+  caret-color: #e8eee9;
 }

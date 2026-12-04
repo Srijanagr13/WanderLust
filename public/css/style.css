@@ -45,7 +45,7 @@ body > .container {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #f1f1f100;
   margin-top: 82px;
 }
 
@@ -56,4 +56,181 @@ body > .container {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #888;
+}
+
+/* ==============================
+   Theme system: light / dark
+   ============================== */
+
+:root {
+  color-scheme: light;
+  --page-bg: #ffffff;
+  --page-text: #212529;
+  --surface-bg: #ffffff;
+  --surface-muted: #f8f9fa;
+  --surface-border: #dee2e6;
+  --muted-text: #6c757d;
+  --field-bg: #ffffff;
+  --field-text: #212529;
+  --field-border: #ced4da;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page-bg: #121212;
+  --page-text: #e9ecef;
+  --surface-bg: #1e1e1e;
+  --surface-muted: #252525;
+  --surface-border: #3a3a3a;
+  --muted-text: #adb5bd;
+  --field-bg: #252525;
+  --field-text: #f1f3f5;
+  --field-border: #495057;
+}
+
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background-color: var(--page-bg);
+  color: var(--page-text);
+}
+
+html[data-theme="dark"] body {
+  color: var(--page-text) !important;
+}
+
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .dropdown-menu,
+html[data-theme="dark"] .modal-content,
+html[data-theme="dark"] .list-group-item,
+html[data-theme="dark"] .popover,
+html[data-theme="dark"] .offcanvas {
+  background-color: var(--surface-bg);
+  color: var(--page-text);
+  border-color: var(--surface-border);
+}
+
+html[data-theme="dark"] .text-dark,
+html[data-theme="dark"] .card-title,
+html[data-theme="dark"] .card-text,
+html[data-theme="dark"] label,
+html[data-theme="dark"] .form-label {
+  color: var(--page-text) !important;
+}
+
+html[data-theme="dark"] .text-muted,
+html[data-theme="dark"] .text-secondary {
+  color: var(--muted-text) !important;
+}
+
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] .form-select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"]
+  input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]) {
+  background-color: var(--field-bg);
+  color: var(--field-text);
+  border-color: var(--field-border);
+}
+
+html[data-theme="dark"] .form-control::placeholder,
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #adb5bd;
+}
+
+html[data-theme="dark"] .form-control:focus,
+html[data-theme="dark"] .form-select:focus {
+  background-color: var(--field-bg);
+  color: var(--field-text);
+}
+
+html[data-theme="dark"] .table {
+  --bs-table-color: var(--page-text);
+  --bs-table-bg: var(--surface-bg);
+  --bs-table-border-color: var(--surface-border);
+}
+
+html[data-theme="dark"] hr,
+html[data-theme="dark"] .border,
+html[data-theme="dark"] .border-top,
+html[data-theme="dark"] .border-bottom {
+  border-color: var(--surface-border) !important;
+}
+
+html[data-theme="dark"] .bg-light,
+html[data-theme="dark"] .bg-white {
+  background-color: var(--surface-muted) !important;
+}
+
+html[data-theme="dark"] .wander-navbar {
+  background-color: #181818;
+  border-color: var(--surface-border);
+}
+
+html[data-theme="dark"] .wander-navbar .nav-link,
+html[data-theme="dark"] .wander-navbar .navbar-brand,
+html[data-theme="dark"] .wander-navbar .navbar-brand span {
+  color: var(--page-text);
+}
+
+html[data-theme="dark"] .wander-navbar .navbar-toggler {
+  border-color: var(--surface-border);
+}
+
+html[data-theme="dark"] .wander-navbar .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: #20202000;
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #555;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-left: 0.75rem;
+  border: 1px solid var(--surface-border);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background-color: rgba(128, 128, 128, 0.14);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (max-width: 767.98px) {
+  .theme-toggle {
+    margin: 0.5rem 0;
+  }
+}
+/* Smooth light/dark theme transition */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    fill 0.4s ease,
+    stroke 0.4s ease,
+    scrollbar-color 0.4s ease !important;
 }

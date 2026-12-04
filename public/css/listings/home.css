@@ -38,20 +38,27 @@
   color: #71877b;
 }
 .w2-hero {
-  min-height: 690px;
-  height: min(82vh, 850px);
-  position: relative;
-  display: flex;
-  align-items: center;
-  isolation: isolate;
-  color: #fff;
-  background: #233b32;
+    min-height: 690px;
+    height: min(82vh, 850px);
+    position: relative;
+    display: flex;
+    align-items: center;
+    isolation: isolate;
+    overflow: hidden;
+    color: #fff;
+    background: #233b32;
 }
-.w2-hero__image,
+
+.w2-hero__image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+}
+
 .w2-hero__veil {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
 }
 .w2-hero__image {
   background-image: url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2400&q=92");
@@ -290,7 +297,7 @@
 }
 
 .w2-escapes {
-  padding: 100px 0 85px;
+  padding: 40px 10px 50px 10px;
   background: var(--w2-paper);
 }
 .w2-section-heading {
@@ -454,7 +461,7 @@
 .w2-host {
   background: #294d40;
   color: #fff;
-  padding: 68px 0 27px;
+  padding: 20px 5px 25px !important;
 }
 .w2-host__topline,
 .w2-host__bottom {
@@ -653,17 +660,149 @@
 }
 /* Compact host section */
 .w2-host {
-    padding: 35px 0 18px;
+  padding: 35px 0 18px;
 }
 
 .w2-host__body {
-    padding: 30px 0 35px;
+  padding: 30px 0 35px;
 }
 
 .w2-host h2 {
-    font-size: clamp(2.5rem, 4.5vw, 4.2rem);
+  font-size: clamp(2.5rem, 4.5vw, 4.2rem);
 }
 
 .w2-host__bottom {
-    padding-top: 14px;
+  padding-top: 14px;
+}
+
+/* ==========================================
+   Wanderlust homepage — dark theme
+   Light theme remains unchanged.
+   ========================================== */
+
+html[data-theme="dark"] .wander-home-v2 {
+  --w2-ink: #e8eee9;
+  --w2-muted: #aab8af;
+  --w2-green: #91b5a2;
+  --w2-paper: #1b2420;
+  --w2-line: rgba(220, 235, 225, 0.16);
+
+  color: var(--w2-ink);
+  background: #121a16;
+}
+
+/* Intro section */
+html[data-theme="dark"] .wander-home-v2 .w2-intro {
+  background: #121212;
+}
+
+html[data-theme="dark"] .wander-home-v2 .w2-intro h2,
+html[data-theme="dark"] .wander-home-v2 .w2-section-heading h2,
+html[data-theme="dark"] .wander-home-v2 .w2-feature h2 {
+  color: #e8eee9;
+}
+
+html[data-theme="dark"] .wander-home-v2 .w2-intro h2 em,
+html[data-theme="dark"] .wander-home-v2 .w2-section-heading h2 em,
+html[data-theme="dark"] .wander-home-v2 .w2-feature h2 em {
+  color: #91b5a2;
+}
+
+html[data-theme="dark"] .wander-home-v2 .w2-intro__aside p,
+html[data-theme="dark"] .wander-home-v2 .w2-feature__copy > p {
+  color: #aab8af;
+}
+
+html[data-theme="dark"] .wander-home-v2 .w2-intro__line {
+  background: #60776a;
+}
+
+html[data-theme="dark"] .wander-home-v2 .w2-underlink {
+  color: #a8c9b5;
+  border-bottom-color: rgba(168, 201, 181, 0.55);
+}
+
+html[data-theme="dark"] .wander-home-v2 .w2-underlink:hover {
+  color: #d0e4d7;
+}
+
+html[data-theme="dark"] .wander-home-v2 .w2-values strong {
+  color: #91b5a2;
+}
+
+html[data-theme="dark"] .wander-home-v2 .w2-values span {
+  color: #b5c2ba;
+}
+
+/* Destination / escape tiles section */
+html[data-theme="dark"] .wander-home-v2 .w2-escapes {
+  background: #1b2420;
+}
+
+html[data-theme="dark"] .wander-home-v2 .w2-section-heading > p {
+  color: #aab8af;
+}
+
+html[data-theme="dark"] .wander-home-v2 .w2-escapes__footer {
+  color: #9aaa9f;
+}
+
+/* Feature section */
+html[data-theme="dark"] .wander-home-v2 .w2-feature {
+  background: #121212;
+}
+
+html[data-theme="dark"] .wander-home-v2 .w2-feature__visual {
+  background: #29382f;
+}
+
+html[data-theme="dark"] .wander-home-v2 .w2-feature__stamp {
+  background: #293d32;
+  color: #c4dfce;
+}
+
+html[data-theme="dark"] .wander-home-v2 .w2-feature__caption {
+  color: #91a397;
+}
+
+/* Host call-to-action section */
+html[data-theme="dark"] .wander-home-v2 .w2-host {
+  background: #20392e;
+}
+
+html[data-theme="dark"] .wander-home-v2 .w2-host__topline .w2-kicker,
+html[data-theme="dark"] .wander-home-v2 .w2-host__topline > span:last-child {
+  color: #c5d8cb;
+}
+
+/* Bottom line */
+html[data-theme="dark"] .wander-home-v2 .w2-endline {
+  background: #121212 !important;
+  color: #9aaa9f;
+}
+
+/* Keep the hero readable; its image and dark overlay already suit both themes. */
+html[data-theme="dark"] .wander-home-v2 .w2-hero {
+  background-color: #17251e;
+}
+
+/* Buttons retain the existing brand palette with dark-mode contrast. */
+html[data-theme="dark"] .wander-home-v2 .w2-button--cream {
+  background: #dce7dd;
+  color: #20392e;
+}
+
+html[data-theme="dark"] .wander-home-v2 .w2-button--cream:hover {
+  background: #f0f5ef;
+  color: #20392e;
+}
+
+html[data-theme="dark"] .wander-home-v2 .w2-button--dark {
+  background: #426b57;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .wander-home-v2 .w2-button--dark:hover {
+  background: #527d67;
+  color: #ffffff;
 }

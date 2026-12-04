@@ -420,3 +420,129 @@
     transition: none;
   }
 }
+
+
+/* ==========================================
+   Explore Listings — Dark Theme
+   Light mode remains unchanged.
+   ========================================== */
+
+html[data-theme="dark"] .listing-index {
+  --li-ink: #e8eee9;
+  --li-muted: #aab8af;
+  --li-green: #91b5a2;
+  --li-paper: #1b2420;
+  --li-line: rgba(220, 235, 225, .16);
+
+  color: var(--li-ink);
+  background: #121212;
+}
+
+/* Intro banner */
+html[data-theme="dark"] .listing-index__intro {
+  background: #1b2420;
+}
+
+html[data-theme="dark"] .listing-index__heading-row h1,
+html[data-theme="dark"] .listing-index__collection-top h2 {
+  color: #e8eee9;
+}
+
+html[data-theme="dark"] .listing-index__heading-row h1 em {
+  color: #91b5a2;
+}
+
+html[data-theme="dark"] .listing-index__subtitle {
+  color: #aab8af;
+}
+
+html[data-theme="dark"] .listing-index__count-number {
+  color: #a8c9b5;
+}
+
+html[data-theme="dark"] .listing-index__count-label,
+html[data-theme="dark"] .listing-index__meta {
+  color: #9aaa9f;
+}
+
+html[data-theme="dark"] .listing-index__eyebrow,
+html[data-theme="dark"] .listing-index__section-kicker {
+  color: #a8c9b5;
+}
+
+html[data-theme="dark"] .listing-index__eyebrow-line {
+  background: #718f7d;
+}
+
+/* Collection section */
+html[data-theme="dark"] .listing-index__collection {
+  background: #121212;
+}
+
+html[data-theme="dark"] .listing-index__host-link {
+  color: #aab8af;
+}
+
+html[data-theme="dark"] .listing-index__host-link span {
+  color: #a8c9b5;
+  border-bottom-color: rgba(168, 201, 181, .55);
+}
+
+/* Listing cards */
+html[data-theme="dark"] .listing-index .listing-card {
+  background: transparent;
+}
+
+html[data-theme="dark"] .listing-index .listing-card__image-wrap {
+  background: #29382f;
+}
+
+html[data-theme="dark"] .listing-index .listing-card__image-arrow {
+  background: rgba(30, 45, 37, .96);
+  color: #c5dfce;
+}
+
+html[data-theme="dark"] .listing-index .listing-card__title,
+html[data-theme="dark"] .listing-index .listing-card__price {
+  color: #e8eee9;
+}
+
+html[data-theme="dark"] .listing-index .listing-card__price span {
+  color: #aab8af;
+}
+
+/* Empty state */
+html[data-theme="dark"] .listing-index__empty {
+  background: #1b2420;
+}
+
+html[data-theme="dark"] .listing-index__empty-mark {
+  color: #91b5a2;
+}
+
+html[data-theme="dark"] .listing-index__empty h3 {
+  color: #e8eee9;
+}
+
+html[data-theme="dark"] .listing-index__empty p {
+  color: #aab8af;
+}
+
+html[data-theme="dark"] .listing-index__button {
+  background: #426b57;
+  color: #fff !important;
+}
+
+html[data-theme="dark"] .listing-index__button:hover {
+  background: #527d67;
+}
+
+/* Bottom section */
+html[data-theme="dark"] .listing-index__bottom {
+  border-top-color: var(--li-line);
+  color: #9aaa9f;
+}
+
+html[data-theme="dark"] .listing-index__bottom a {
+  color: #a8c9b5;
+}

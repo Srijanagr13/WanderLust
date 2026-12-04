@@ -427,3 +427,99 @@
 @media (prefers-reduced-motion: reduce) {
   .edit-listing-page__button { transition: none; }
 }
+
+
+/* Dark theme — follows the app's existing html[data-theme="dark"] switch. */
+html[data-theme="dark"] .edit-listing-page {
+  --el-ink: #e8eee9;
+  --el-muted: #a8b7ae;
+  --el-green: #426f5d;
+  --el-green-dark: #1e3b31;
+  --el-paper: #1b2923;
+  --el-line: rgba(220, 233, 224, .17);
+  color: var(--el-ink);
+  background: #111412;
+}
+
+html[data-theme="dark"] .edit-listing-page__topline {
+  color: #9eafa5;
+}
+
+html[data-theme="dark"] .edit-listing-page__back {
+  color: #a9c7b5;
+}
+
+html[data-theme="dark"] .edit-listing-page__back:hover {
+  color: #d4e4d9;
+}
+
+/* Keep the intro panel green, but tune it for the dark palette. */
+html[data-theme="dark"] .edit-listing-page__intro {
+  background: #1e3b31;
+}
+
+html[data-theme="dark"] .edit-listing-page__section-kicker,
+html[data-theme="dark"] .edit-listing-form__image-kicker {
+  color: #9bb9a7;
+}
+
+html[data-theme="dark"] .edit-listing-form .form-control {
+  border-color: #3a4b42;
+  background: #18211c;
+  color: #e8eee9;
+}
+
+html[data-theme="dark"] .edit-listing-form .form-control:focus {
+  border-color: #82a992;
+  box-shadow: 0 0 0 3px rgba(130, 169, 146, .15);
+}
+
+html[data-theme="dark"] .edit-listing-form .form-control::placeholder {
+  color: #829188;
+}
+
+html[data-theme="dark"] .edit-listing-form__current-image,
+html[data-theme="dark"] .edit-listing-form__upload {
+  background: #1b2923;
+}
+
+html[data-theme="dark"] .edit-listing-form__upload {
+  border-color: #52685b;
+}
+
+html[data-theme="dark"] .edit-listing-form__upload > i {
+  background: #2b4438;
+  color: #c4d9ca;
+}
+
+html[data-theme="dark"] .edit-listing-form__upload input[type="file"] {
+  color: #dce6df;
+}
+
+html[data-theme="dark"] .edit-listing-page__button--primary {
+  background: #426f5d;
+  color: #fff;
+}
+
+html[data-theme="dark"] .edit-listing-page__button--primary:hover {
+  background: #527f6b;
+}
+
+html[data-theme="dark"] .edit-listing-page__button--cancel {
+  border-color: #52645a;
+  color: #e0e9e2;
+}
+
+html[data-theme="dark"] .edit-listing-page__button--cancel:hover {
+  border-color: #9bb9a7;
+  color: #b9d4c3;
+}
+
+html[data-theme="dark"] .edit-listing-form__actions > span,
+html[data-theme="dark"] .edit-listing-page__bottom {
+  color: #9eafa5;
+}
+
+html[data-theme="dark"] .edit-listing-page__bottom {
+  border-color: var(--el-line);
+}

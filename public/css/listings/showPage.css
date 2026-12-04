@@ -609,3 +609,182 @@
     transition: none;
   }
 }
+
+
+/* ==========================================
+   Listing Details Page — Dark Theme
+   Light mode remains unchanged.
+   ========================================== */
+
+html[data-theme="dark"] .show-page,
+html[data-theme="dark"] .show-reviews {
+  --show-ink: #e8eee9;
+  --show-muted: #aab8af;
+  --show-green: #91b5a2;
+  --show-green-dark: #527d67;
+  --show-paper: #1b2420;
+  --show-line: rgba(220, 235, 225, .16);
+
+  color: var(--show-ink);
+  background: #121212;
+}
+
+/* Header and listing information */
+html[data-theme="dark"] .show-page__back-link {
+  color: #a8c9b5;
+}
+
+html[data-theme="dark"] .show-page__back-link:hover {
+  color: #d0e4d7;
+}
+
+html[data-theme="dark"] .show-page__eyebrow,
+html[data-theme="dark"] .show-page__kicker,
+html[data-theme="dark"] .show-page__section-kicker,
+html[data-theme="dark"] .show-page__side-label {
+  color: #9aaa9f;
+}
+
+html[data-theme="dark"] .show-page__title,
+html[data-theme="dark"] .show-page__price,
+html[data-theme="dark"] .show-page__main-info h2,
+html[data-theme="dark"] .show-page__description h3 {
+  color: #e8eee9;
+}
+
+html[data-theme="dark"] .show-page__price span,
+html[data-theme="dark"] .show-page__description p {
+  color: #aab8af;
+}
+
+html[data-theme="dark"] .show-page__main-info h2 em {
+  color: #91b5a2;
+}
+
+/* Hero image stays unchanged; retain its existing overlay and caption. */
+html[data-theme="dark"] .show-page__hero {
+  background: #29382f;
+}
+
+/* Host and location panel */
+html[data-theme="dark"] .show-page__side-info {
+  background: #1b2420;
+}
+
+html[data-theme="dark"] .show-page__host,
+html[data-theme="dark"] .show-page__location {
+  border-bottom-color: var(--show-line);
+}
+
+html[data-theme="dark"] .show-page__host-name,
+html[data-theme="dark"] .show-page__location p {
+  color: #e8eee9;
+}
+
+html[data-theme="dark"] .show-page__host-avatar,
+html[data-theme="dark"] .show-review-card__avatar {
+  background: #30483a;
+  color: #c5dfce;
+}
+
+html[data-theme="dark"] .show-page__location p i {
+  color: #91b5a2;
+}
+
+html[data-theme="dark"] .show-page__location .show-page__country {
+  color: #aab8af;
+}
+
+/* Action buttons */
+html[data-theme="dark"] .show-page__button--dark {
+  background: #426b57;
+  color: #fff;
+}
+
+html[data-theme="dark"] .show-page__button--dark:hover {
+  background: #527d67;
+}
+
+html[data-theme="dark"] .show-page__button--cancel {
+  border-color: #526258;
+  color: #d7e1da;
+}
+
+html[data-theme="dark"] .show-page__button--cancel:hover {
+  border-color: #91b5a2;
+  color: #c5dfce;
+}
+
+/* Reviews section */
+html[data-theme="dark"] .show-reviews__heading h2,
+html[data-theme="dark"] .show-reviews__empty h3,
+html[data-theme="dark"] .show-review-form__top h3,
+html[data-theme="dark"] .show-review-card__author h3 {
+  color: #e8eee9;
+}
+
+html[data-theme="dark"] .show-reviews__heading p,
+html[data-theme="dark"] .show-reviews__empty p,
+html[data-theme="dark"] .show-review-card__comment {
+  color: #aab8af;
+}
+
+html[data-theme="dark"] .show-reviews__count,
+html[data-theme="dark"] .show-review-form__mark,
+html[data-theme="dark"] .show-review-card__label {
+  color: #9aaa9f;
+}
+
+html[data-theme="dark"] .show-reviews__empty,
+html[data-theme="dark"] .show-review-form {
+  background: #1b2420;
+  border-color: var(--show-line);
+}
+
+html[data-theme="dark"] .show-reviews__empty-mark {
+  color: #91b5a2;
+}
+
+html[data-theme="dark"] .show-review-form .form-label {
+  color: #e8eee9;
+}
+
+html[data-theme="dark"] .show-review-form .form-control {
+  border-color: #495b50;
+  background: #202b25;
+  color: #e8eee9;
+}
+
+html[data-theme="dark"] .show-review-form .form-control::placeholder {
+  color: #899a8f;
+}
+
+html[data-theme="dark"] .show-review-form .form-control:focus {
+  border-color: #91b5a2;
+  background: #202b25;
+  color: #e8eee9;
+  box-shadow: 0 0 0 3px rgba(145, 181, 162, .14);
+}
+
+html[data-theme="dark"] .show-review-card {
+  border-color: var(--show-line);
+  background: #1b2420;
+}
+
+html[data-theme="dark"] .show-review-card:hover {
+  border-color: rgba(145, 181, 162, .45);
+}
+
+/* Bottom line */
+html[data-theme="dark"] .show-page__bottom-line {
+  border-top-color: var(--show-line);
+  color: #9aaa9f;
+}
+
+html[data-theme="dark"] .show-page__bottom-line a {
+  color: #a8c9b5;
+}
+
+html[data-theme="dark"] .show-page__bottom-line a:hover {
+  color: #d0e4d7;
+}

@@ -89,7 +89,7 @@ app.use((req, res, next) => {
 });
 
 app.get("/", (req, res) => {
-  res.render("listings/home.ejs");
+  res.render("home.ejs");
 });
 
 app.use("/listings", listingRouter);
@@ -104,7 +104,7 @@ app.all("/{*splat}", (req, res, next) => {
 /* Error Handling using middleware */
 app.use((err, req, res, next) => {
   let { statusCode = 500, message = "Something went wrong" } = err;
-  res.status(statusCode).render("listings/errors.ejs", { message });
+  res.status(statusCode).render("errors.ejs", {statusCode, message });
 });
 
 app.listen(process.env.PORT || 8080, () => {

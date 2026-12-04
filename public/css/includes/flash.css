@@ -8,6 +8,8 @@
   --flash-accent: #315b4c;
   --flash-bg: #edf3ee;
   --flash-border: #cbd9cf;
+  --flash-text: #233b32;
+  --flash-close: #718078;
 
   position: fixed !important;
   top: 105px !important;
@@ -24,18 +26,16 @@
   padding: 14px 52px 14px 18px;
 
   transform: translateX(-50%) !important;
-
   border: 1px solid var(--flash-border) !important;
   border-left: 4px solid var(--flash-accent) !important;
   border-radius: 9px !important;
 
   background-color: var(--flash-bg) !important;
-  color: #233b32 !important;
-
+  color: var(--flash-text) !important;
   box-shadow: 0 8px 28px rgba(29, 41, 37, 0.14) !important;
+
   font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
   opacity: 1;
-
   animation: wander-flash-enter 0.25s ease-out both;
   pointer-events: auto;
 }
@@ -45,11 +45,8 @@
   --flash-accent: #315b4c;
   --flash-bg: #edf3ee;
   --flash-border: #cbd9cf;
-
-  background-color: #edf3ee !important;
-  border-color: #cbd9cf !important;
-  border-left-color: #315b4c !important;
-  color: #233b32 !important;
+  --flash-text: #233b32;
+  --flash-close: #718078;
 }
 
 /* Error message */
@@ -57,11 +54,8 @@
   --flash-accent: #a34d45;
   --flash-bg: #fbefed;
   --flash-border: #e8c9c5;
-
-  background-color: #fbefed !important;
-  border-color: #e8c9c5 !important;
-  border-left-color: #a34d45 !important;
-  color: #63352f !important;
+  --flash-text: #63352f;
+  --flash-close: #8a625d;
 }
 
 /* Status icon */
@@ -71,10 +65,8 @@
   width: 28px;
   height: 28px;
   place-items: center;
-
   border: 1px solid currentColor;
   border-radius: 50%;
-
   color: var(--flash-accent);
   font-size: 0.9rem;
   font-weight: 800;
@@ -88,6 +80,7 @@
   font-size: 0.84rem;
   font-weight: 650;
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
 /* Close button */
@@ -95,21 +88,17 @@
   position: absolute;
   top: 50%;
   right: 12px;
-
   display: grid;
   width: 30px;
   height: 30px;
   padding: 0;
   place-items: center;
-
   transform: translateY(-50%);
   border: 0;
   border-radius: 50%;
-
   background: transparent;
-  color: #718078;
+  color: var(--flash-close);
   cursor: pointer;
-
   transition: background 0.2s ease, color 0.2s ease;
 }
 
@@ -122,16 +111,41 @@
 
 .wander-flash__close:hover {
   background: rgba(29, 41, 37, 0.08);
-  color: #1d2925;
+  color: var(--flash-text);
 }
 
 .wander-flash--error .wander-flash__close:hover {
   background: rgba(163, 77, 69, 0.1);
-  color: #7b3932;
+  color: var(--flash-text);
 }
 
-/* Bootstrap fade/dismiss transition.
-   Keep the X-axis centering while Bootstrap removes .show. */
+/* Dark mode: light mode above remains unchanged */
+html[data-theme="dark"] .wander-flash--success {
+  --flash-accent: #8fc5a5;
+  --flash-bg: #19251f;
+  --flash-border: #304b3c;
+  --flash-text: #e0eee5;
+  --flash-close: #a9b9af;
+}
+
+html[data-theme="dark"] .wander-flash--error {
+  --flash-accent: #ef9188;
+  --flash-bg: #2a1c1c;
+  --flash-border: #583432;
+  --flash-text: #f3dfdc;
+  --flash-close: #c5a19d;
+}
+
+html[data-theme="dark"] .wander-flash {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important;
+}
+
+html[data-theme="dark"] .wander-flash__close:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--flash-text);
+}
+
+/* Bootstrap fade/dismiss transition */
 .wander-flash.fade {
   transition: opacity 0.22s ease, visibility 0.22s ease;
 }
@@ -143,13 +157,12 @@
   pointer-events: none;
 }
 
-/* Entry animation keeps the message centered. */
+/* Entry animation keeps the message centered */
 @keyframes wander-flash-enter {
   from {
     opacity: 0;
     transform: translate(-50%, -8px);
   }
-
   to {
     opacity: 1;
     transform: translate(-50%, 0);
