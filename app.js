@@ -20,6 +20,7 @@ const User = require("./models/user.js");
 const listingRouter = require("./routes/listing.js");
 const reviewsRouter = require("./routes/review.js");
 const userRouter = require("./routes/user.js");
+const profileRouter = require("./routes/profile.js");
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
@@ -95,6 +96,7 @@ app.get("/", (req, res) => {
 app.use("/listings", listingRouter);
 app.use("/listings/:id/review", reviewsRouter);
 app.use("/", userRouter);
+app.use("/profile", profileRouter);
 
 /* route for invalid paths */
 app.all("/{*splat}", (req, res, next) => {

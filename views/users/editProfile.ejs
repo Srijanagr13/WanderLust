@@ -1,0 +1,118 @@
+<% layout("/layouts/boilerplate.ejs") %>
+<link rel="stylesheet" href="/css/user/editProfile.css">
+
+<main class="wander-profile-page">
+  <div class="wander-profile-shell">
+    <section class="wander-profile-hero" aria-label="Profile summary">
+      <div class="wander-profile-heading">
+        <span class="wander-profile-eyebrow">YOUR WANDERLUST ACCOUNT</span>
+        <h1>Edit profile</h1>
+        <p>Update the details associated with your account.</p>
+      </div>
+      <a class="wander-profile-create" href="/profile">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        Back to profile
+      </a>
+    </section>
+
+    <nav class="wander-profile-nav" aria-label="Profile navigation">
+      <a class="wander-profile-nav__link" href="/profile">
+        <i class="fa-regular fa-user" aria-hidden="true"></i>
+        Profile overview
+      </a>
+      <a class="wander-profile-nav__link" href="/profile/listings">
+        <i class="fa-solid fa-house" aria-hidden="true"></i>
+        My listings
+      </a>
+      <a class="wander-profile-nav__link is-active" href="/profile/edit" aria-current="page">
+        <i class="fa-solid fa-pen" aria-hidden="true"></i>
+        Edit details
+      </a>
+    </nav>
+
+    <section class="wander-profile-content">
+      <form
+        class="wander-profile-save-form"
+        action="/profile"
+        method="POST"
+        enctype="multipart/form-data"
+        id="profile-edit-form"
+        data-default-initial="<%- (currUser.username || "U").charAt(0).toUpperCase() %>"
+        data-had-photo="<%= Boolean(currUser.image && currUser.image.url) %>"
+      >
+        <div class="wander-profile-edit-layout">
+          <aside class="wander-profile-photo-panel" aria-label="Profile photo settings">
+            <div class="wander-profile-photo-panel__heading">
+              <h3>Profile photo</h3>
+              <p>Use a picture so people can recognize your account.</p>
+            </div>
+
+            <div class="wander-profile-photo-preview mb-5" id="profile-photo-preview" aria-label="Profile photo preview">
+              <% if (currUser.image && currUser.image.url) { %>
+                <img src="<%= currUser.image.url %>" alt="Current profile photo">
+              <% } else { %>
+                <%= (currUser.username || "U").charAt(0).toUpperCase() %>
+              <% } %>
+            </div>
+
+            <input type="file" name="image" id="profile-photo-input" accept="image/png,image/jpeg,image/webp" hidden>
+            <input type="hidden" name="removePhoto" id="profile-photo-remove" value="false">
+
+            <div class="wander-profile-photo-panel__actions">
+              <label for="profile-photo-input" class="wander-profile-photo-btn" id="profile-photo-change">
+                <i class="fa-solid fa-camera" aria-hidden="true"></i>
+                <span id="profile-photo-change-label"><%= currUser.image && currUser.image.filename ? "Change photo" : "Add photo" %></span>
+              </label>
+
+              <button type="button" class="wander-profile-photo-btn wander-profile-photo-btn--remove" id="profile-photo-remove-button">
+                <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+                Remove photo
+              </button>
+            </div>
+
+            <p class="wander-profile-photo-hint" id="profile-photo-hint">JPG, PNG or WEBP · Maximum size: 5 MB</p>
+          </aside>
+
+          <div class="wander-profile-details-panel">
+            <div class="wander-profile-edit-form">
+            <div class="wander-profile-section-heading">
+              <div>
+                <span class="wander-profile-kicker">ACCOUNT SETTINGS</span>
+                <h2>Your details</h2>
+                <p>Change your username or email address below.</p>
+              </div>
+            </div>
+
+            <div class="wander-profile-edit-field">
+              <label for="profile-username">Username</label>
+              <input class="form-control" type="text" id="profile-username" name="username" value="<%= currUser.username %>" minlength="3" maxlength="30" autocomplete="username" required>
+            </div>
+
+            <div class="wander-profile-edit-field">
+              <label for="profile-email">Email address</label>
+              <input class="form-control" type="email" id="profile-email" name="email" value="<%= currUser.email %>" autocomplete="email" required>
+            </div>
+
+            <div class="wander-profile-edit-note">
+              <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+              Your password will not be changed by this form. Click here to<a href="/profile/reset-password">Reset Password</a>
+            </div>
+
+            <div class="wander-profile-edit-actions">
+              <a href="/profile" class="wander-profile-edit-cancel">Cancel</a>
+              <button type="submit" class="wander-profile-create">
+                Save changes
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
+
+
+<script src="/js/user/editProfile.js" defer></script>
+

@@ -22,7 +22,7 @@
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
       <div class="navbar-nav wander-navbar__links">
         <a class="nav-link" href="/listings">Explore</a>
-        <a class="nav-link" href="/listings/new">Add new listing</a>
+        <a class="nav-link" href="/listings/new">Host your place</a>
       </div>
 
       <div id="login-btns" class="navbar-nav ms-auto wander-navbar__account">
@@ -42,11 +42,24 @@
         <% } %>
 
         <% if(currUser){ %>
-          <form action="/logout" method="POST" class="d-inline">
-            <button type="submit" class="nav-link btn btn-link logout-btn">
-              Logout <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
-            </button>
-          </form>
+          <a
+            class="wander-navbar__avatar-link"
+            href="/profile"
+            aria-label="Go to my profile"
+            title="My profile"
+          >
+            <% if (currUser.image && currUser.image.url) { %>
+              <img
+                class="wander-navbar__avatar"
+                src="<%= currUser.image.url %>"
+                alt="Profile"
+              >
+            <% } else { %>
+              <span class="wander-navbar__avatar wander-navbar__avatar--fallback" aria-hidden="true">
+                <%= (currUser.username || "U").charAt(0).toUpperCase() %>
+              </span>
+            <% } %>
+          </a>
         <% } %>
       </div>
     </div>

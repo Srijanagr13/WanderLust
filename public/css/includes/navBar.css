@@ -162,3 +162,60 @@
   height: auto;
   box-shadow: none !important;
 }
+
+
+/* Logged-in user avatar: the profile image is the only account action shown. */
+.wander-navbar__avatar-link {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid rgba(104, 134, 117, .55);
+  border-radius: 50%;
+  text-decoration: none;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.wander-navbar__avatar-link:hover {
+  border-color: #8fb9a8;
+  box-shadow: 0 0 0 3px rgba(143, 185, 168, .16);
+  transform: translateY(-1px);
+}
+
+.wander-navbar__avatar-link:focus-visible {
+  outline: 2px solid #8fb9a8;
+  outline-offset: 3px;
+}
+
+.wander-navbar__avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.wander-navbar__avatar--fallback {
+  display: grid;
+  place-items: center;
+  background: #315b4c;
+  color: #f3f1e9;
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+@media (max-width: 767.98px) {
+  .wander-navbar__account {
+    align-items: center !important;
+  }
+
+  .wander-navbar__avatar-link {
+    align-self: flex-start;
+    margin: 8px 0;
+  }
+}

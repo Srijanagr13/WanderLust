@@ -1,0 +1,94 @@
+<% layout("/layouts/boilerplate.ejs") %>
+<link rel="stylesheet" href="/css/user/editProfile.css">
+<link rel="stylesheet" href="/css/user/resetPassForm.css">
+
+<main class="wander-profile-page">
+  <div class="wander-profile-shell">
+    <section class="wander-profile-hero" aria-label="Password settings">
+      <div class="wander-profile-heading">
+        <span class="wander-profile-eyebrow">YOUR WANDERLUST ACCOUNT</span>
+        <h1>Reset password</h1>
+        <p>Keep your account secure by choosing a strong password.</p>
+      </div>
+
+      <a class="wander-profile-create" href="/profile/edit">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+        Back to edit profile
+      </a>
+    </section>
+
+    <nav class="wander-profile-nav" aria-label="Profile navigation">
+      <a class="wander-profile-nav__link" href="/profile">
+        <i class="fa-regular fa-user" aria-hidden="true"></i>
+        Profile overview
+      </a>
+
+      <a class="wander-profile-nav__link" href="/profile/listings">
+        <i class="fa-solid fa-house" aria-hidden="true"></i>
+        My listings
+      </a>
+
+      <a class="wander-profile-nav__link is-active" href="/profile/reset-password" aria-current="page">
+        <i class="fa-solid fa-pen" aria-hidden="true"></i>
+        Reset password
+      </a>
+    </nav>
+
+    <section class="wander-profile-content">
+      <form class="wander-profile-edit-form" action="/profile/reset-password" method="POST" autocomplete="off">
+        <div class="wander-profile-section-heading">
+          <div>
+            <span class="wander-profile-kicker">ACCOUNT SECURITY</span>
+            <h2>Change your password</h2>
+            <p>Enter your current password, then choose and confirm a new one.</p>
+          </div>
+        </div>
+
+        <div class="wander-profile-edit-field">
+          <label for="current-password">Current password</label>
+          <div class="password-wrapper">
+            <input class="form-control" type="password" id="current-password" placeholder="*************" name="currentPassword" autocomplete="current-password" required>
+            <button type="button" class="password-toggle" data-toggle-password data-target="#current-password" aria-label="Show password" aria-pressed="false">
+              <i class="fa-regular fa-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="wander-profile-edit-field">
+          <label for="new-password">New password</label>
+          <div class="password-wrapper">
+            <input class="form-control" type="password" id="new-password" name="newPassword" placeholder="Enter new password" minlength="8" autocomplete="new-password" required>
+            <button type="button" class="password-toggle" data-toggle-password data-target="#new-password" aria-label="Show password" aria-pressed="false">
+              <i class="fa-regular fa-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+          <small class="text-muted">Use at least 8 characters.</small>
+        </div>
+
+        <div class="wander-profile-edit-field">
+          <label for="confirm-password">Confirm new password</label>
+          <div class="password-wrapper">
+            <input class="form-control" type="password" id="confirm-password" name="confirmPassword" placeholder="Re-Enter new password" minlength="8" autocomplete="new-password" required>
+            <button type="button" class="password-toggle" data-toggle-password data-target="#confirm-password" aria-label="Show password" aria-pressed="false">
+              <i class="fa-regular fa-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="wander-profile-edit-note">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+          Make sure your new password is different from your current password.
+        </div>
+
+        <div class="wander-profile-edit-actions">
+          <a href="/profile/edit" class="wander-profile-edit-cancel">Cancel</a>
+          <button type="submit" class="wander-profile-create">
+            Update password
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
+<script src="/js/showPassword.js" defer></script>

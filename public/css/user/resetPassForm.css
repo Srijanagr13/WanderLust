@@ -1,0 +1,47 @@
+/* Password visibility controls — styled to match the signup form eye icon. */
+.wander-profile-page .password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.wander-profile-page .password-wrapper .form-control {
+  padding-right: 48px;
+}
+
+.wander-profile-page .password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #8fb9a8;
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color .2s ease, background-color .2s ease;
+}
+
+.wander-profile-page .password-toggle:hover {
+  background: rgba(143, 185, 168, .12);
+  color: #b6d6c7;
+}
+
+.wander-profile-page .password-toggle:focus-visible {
+  outline: 2px solid #8fb9a8;
+  outline-offset: 2px;
+}
+
+html[data-theme="dark"] .wander-profile-page .password-toggle {
+  color: #9bc5b2;
+}
+
+html[data-theme="dark"] .wander-profile-page .password-toggle:hover {
+  color: #c5e1d3;
+}

@@ -1,0 +1,139 @@
+<% layout("/layouts/boilerplate.ejs") %>
+<link rel="stylesheet" href="/css/user/profile.css">
+<!-- <link rel="stylesheet" href="/css/user/profile-actions.css"> -->
+
+<main class="wander-profile-page">
+  <div class="wander-profile-shell">
+    <section class="wander-profile-hero" aria-label="Profile summary">
+      <div class="wander-profile-intro">
+        <span class="wander-profile-eyebrow">YOUR WANDERLUST ACCOUNT</span>
+        <div class="wander-profile-identity">
+          <div class="wander-profile-avatar" aria-hidden="true">
+            <% if(currUser.image && currUser.image.url){ %>
+            <img src="<%= currUser.image.url %>" alt="Profile photo">
+            <% } else { %>
+            <%= (currUser.username || "U").charAt(0).toUpperCase() %>
+            <% } %>
+          </div>
+          <div class="wander-profile-heading">
+            <h1><%= currUser.username %></h1>
+            <p><%= currUser.email %></p>
+          </div>
+        </div>
+      </div>
+      <div class="wander-profile-hero__actions">
+        <a class="wander-profile-create" href="/profile/edit">
+          <i class="fa-solid fa-pen" aria-hidden="true"></i>
+          Edit profile
+        </a>
+
+        <form action="/logout" method="POST" class="wander-profile-logout-form">
+          <button type="submit" class="wander-profile-create wander-profile-logout">
+            <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+            Logout
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <nav class="wander-profile-nav" aria-label="Profile navigation">
+      <a href="/profile" class="wander-profile-nav__link <%= activeSection === 'overview' ? 'is-active' : '' %>" <%= activeSection === 'overview' ? 'aria-current="page"' : '' %>>
+        <i class="fa-regular fa-user" aria-hidden="true"></i>
+        Profile overview
+      </a>
+      <a href="/profile/listings" class="wander-profile-nav__link <%= activeSection === 'listings' ? 'is-active' : '' %>" <%= activeSection === 'listings' ? 'aria-current="page"' : '' %>>
+        <i class="fa-solid fa-house" aria-hidden="true"></i>
+        My listings
+        <span class="wander-profile-nav__count"><%= listingCount %></span>
+      </a>
+    </nav>
+
+    <% if (activeSection === "overview") { %>
+    <section class="wander-profile-content">
+      <div class="wander-profile-section-heading">
+        <div>
+          <span class="wander-profile-kicker">ACCOUNT</span>
+          <h2>Your profile</h2>
+          <p>Manage your Wanderlust presence and see what you have shared.</p>
+        </div>
+      </div>
+
+      <div class="wander-profile-overview-grid">
+        <article class="wander-profile-info-card">
+          <span class="wander-profile-info-card__icon"><i class="fa-regular fa-user" aria-hidden="true"></i></span>
+          <span class="wander-profile-info-card__label">USERNAME</span>
+          <strong><%= currUser.username %></strong>
+        </article>
+
+        <article class="wander-profile-info-card">
+          <span class="wander-profile-info-card__icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
+          <span class="wander-profile-info-card__label">EMAIL ADDRESS</span>
+          <strong class="wander-profile-email"><%= currUser.email %></strong>
+        </article>
+
+        <article class="wander-profile-info-card wander-profile-info-card--listings">
+          <span class="wander-profile-info-card__icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span>
+          <span class="wander-profile-info-card__label">YOUR LISTINGS</span>
+          <strong><%= listingCount %></strong>
+          <a href="/profile/listings">View your properties <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+      </div>
+    </section>
+    <% } else { %>
+    <section class="wander-profile-content">
+      <div class="wander-profile-section-heading wander-profile-section-heading--listings">
+        <div class="wander-profile-section-heading__copy">
+          <span class="wander-profile-kicker">YOUR CONTRIBUTIONS</span>
+          <h2>My listings</h2>
+          <p>Properties you have shared on Wanderlust.</p>
+        </div>
+        <div class="wander-profile-section-heading__actions">
+          <a href="/listings/new" class="wander-profile-add-listing">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            Add new listing
+          </a>
+          <span class="wander-profile-total"><%= userListings.length %> <%= userListings.length === 1 ? 'PROPERTY' : 'PROPERTIES' %></span>
+        </div>
+      </div>
+
+      <% if (userListings.length) { %>
+      <div class="wander-profile-listing-grid">
+        <% userListings.forEach((listing) => { %>
+        <article class="wander-profile-listing-card">
+          <a class="wander-profile-listing-card__image" href="/listings/<%= listing._id %>" aria-label="View <%= listing.title %>">
+            <% if (listing.image && listing.image.url) { %>
+            <img src="<%= listing.image.url %>" alt="<%= listing.title %>" loading="lazy">
+            <% } else { %>
+            <span class="wander-profile-listing-card__placeholder"><i class="fa-regular fa-image" aria-hidden="true"></i></span>
+            <% } %>
+          </a>
+
+          <div class="wander-profile-listing-card__body">
+            <div class="wander-profile-listing-card__location">
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <%= [listing.location, listing.country].filter(Boolean).join(", ") || "Location not specified" %>
+            </div>
+            <h3><a href="/listings/<%= listing._id %>"><%= listing.title %></a></h3>
+            <div class="wander-profile-listing-card__footer">
+              <strong>₹<%= Number(listing.price || 0).toLocaleString("en-IN") %><span> / night</span></strong>
+              <a href="/listings/<%= listing._id %>" class="wander-profile-view-link">View listing <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </article>
+        <% }) %>
+      </div>
+      <% } else { %>
+      <div class="wander-profile-empty">
+        <div class="wander-profile-empty__icon"><i class="fa-regular fa-building" aria-hidden="true"></i></div>
+        <h3>No listings yet</h3>
+        <p>You haven't added any properties. When you create a listing, it will appear here.</p>
+        <a href="/listings/new" class="wander-profile-create wander-profile-create--empty">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
+          Create your first listing
+        </a>
+      </div>
+      <% } %>
+    </section>
+    <% } %>
+  </div>
+</main>

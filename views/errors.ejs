@@ -3,8 +3,8 @@
 <style>
   .wander-error {
     min-height: 65vh;
-    background: #111111;
-    color: #edf1eb;
+    background: #f6f7f3;
+    color: #1d2925;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -21,12 +21,12 @@
     line-height: 0.9;
     font-weight: 700;
     letter-spacing: -12px;
-    color: #dce7dc;
+    color: #1e3b31;
     margin-bottom: 30px;
   }
 
   .wander-error-kicker {
-    color: #91b6a3;
+    color: #52735e;
     font-size: 11px;
     letter-spacing: 3px;
     font-weight: 700;
@@ -41,7 +41,7 @@
   }
 
   .wander-error p {
-    color: #aebdb4;
+    color: #748178;
     font-size: 16px;
     line-height: 1.8;
     margin-bottom: 32px;
@@ -51,8 +51,8 @@
     display: inline-flex;
     align-items: center;
     gap: 35px;
-    background: #dce7dc;
-    color: #193c30;
+    background: #1e3b31;
+    color: #f5f7f3;
     padding: 17px 25px;
     text-decoration: none;
     font-weight: 700;
@@ -60,18 +60,18 @@
   }
 
   .wander-error-btn:hover {
-    background: #91b6a3;
-    color: #111;
+    background: #315b4c;
+    color: #fff;
     transform: translateY(-3px);
   }
 
   .wander-error-bottom {
     margin-top: 75px;
     padding-top: 20px;
-    border-top: 1px solid #303b34;
+    border-top: 1px solid #dce3dc;
     display: flex;
     justify-content: space-between;
-    color: #91b6a3;
+    color: #52735e;
     font-size: 10px;
     letter-spacing: 2px;
     font-weight: 700;
@@ -86,6 +86,38 @@
       gap: 15px;
       flex-direction: column;
     }
+  }
+
+  html[data-theme="dark"] .wander-error {
+    background: #111111;
+    color: #edf1eb;
+  }
+
+  html[data-theme="dark"] .wander-error-code {
+    color: #dce7dc;
+  }
+
+  html[data-theme="dark"] .wander-error-kicker,
+  html[data-theme="dark"] .wander-error-bottom {
+    color: #91b6a3;
+  }
+
+  html[data-theme="dark"] .wander-error p {
+    color: #aebdb4;
+  }
+
+  html[data-theme="dark"] .wander-error-btn {
+    background: #dce7dc;
+    color: #193c30;
+  }
+
+  html[data-theme="dark"] .wander-error-btn:hover {
+    background: #91b6a3;
+    color: #111;
+  }
+
+  html[data-theme="dark"] .wander-error-bottom {
+    border-top-color: #303b34;
   }
 </style>
 

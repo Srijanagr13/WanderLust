@@ -4,7 +4,7 @@
 <main class="auth-page auth-signup">
   <section class="auth-shell">
     <div class="auth-visual">
-      
+
       <div class="brand">
         <a href="/" class="auth-brand">
           <i class="fa-regular fa-compass"></i>
@@ -44,8 +44,19 @@
           <div class="auth-field mb-2">
             <label for="password">Password</label>
             <div class="password-wrapper">
-              <input name="password" type="password" placeholder="Create a password" id="password" class="form-control" autocomplete="new-password" required>
-              <button type="button" id="togglePassword" class="password-toggle" aria-label="Show password">
+              <input name="password" type="password" placeholder="Create a password" id="signup-password" class="form-control" autocomplete="new-password" required>
+              <button type="button" data-toggle-password id="toggleSignupPassword" data-target="#signup-password" class="password-toggle" aria-label="Show password">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+            <div class="valid-feedback">Looks good.</div>
+            <div class="invalid-feedback">Please enter a password.</div>
+          </div>
+          <div class="auth-field mb-3">
+            <label for="signup-Re-Enter-password">Re-Enter Password</label>
+            <div class="password-wrapper">
+              <input name="password" type="password" placeholder="Re-Enter your password" id="signup-Re-Enter-password" class="form-control" autocomplete="new-password" required>
+              <button type="button" data-toggle-password id="toggleSignupConfirmPassword" data-target="#signup-Re-Enter-password" class="password-toggle" aria-label="Show password">
                 <i class="fa-regular fa-eye"></i>
               </button>
             </div>
@@ -62,4 +73,4 @@
   </section>
 </main>
 
-<script src="/js/LoginPage.js"></script>
+<script src="/js/showPassword.js" defer></script>

@@ -26,20 +26,18 @@
           <div class="auth-field mb-3 mt-3">
             <label for="username">Username</label>
             <input name="username" id="username" type="text" class="form-control" placeholder="Enter your username" autocomplete="username" required>
-            <div class="valid-feedback">Looks good.</div>
             <div class="invalid-feedback">Please enter your username.</div>
           </div>
 
           <div class="auth-field mb-3">
             <label for="password">Password</label>
             <div class="password-wrapper">
-              <input name="password" type="password" id="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required>
-              <button type="button" id="togglePassword" class="password-toggle" aria-label="Show password">
+              <input name="password" type="password" id="login-password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required>
+              <button type="button" class="password-toggle" data-toggle-password data-target="#login-password" aria-label="Show password" aria-pressed="false">
                 <i class="fa-regular fa-eye"></i>
               </button>
+              <div class="invalid-feedback">Please enter your password.</div>
             </div>
-            <div class="valid-feedback">Looks good.</div>
-            <div class="invalid-feedback">Please enter your password.</div>
           </div>
 
           <button class="auth-submit" type="submit">Login <span aria-hidden="true">↗</span></button>
@@ -51,4 +49,4 @@
   </section>
 </main>
 
-<script src="/js/LoginPage.js"></script>
+<script src="/js/showPassword.js" defer></script>
