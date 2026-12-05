@@ -70,7 +70,7 @@ const sessionOptions = {
     httpOnly: true,
   },
 };
-
+app.set("trust proxy", 1);
 app.use(session(sessionOptions));
 app.use(flash());
 
@@ -95,7 +95,7 @@ passport.deserializeUser(async (id, done) => {
 app.use((req, res, next) => {
   res.locals.success = req.flash("success");
   res.locals.error = req.flash("error");
-  res.locals.currUser = req.user;
+  res.locals.currUser = req.user || null ;
   next();
 });
 
@@ -114,9 +114,20 @@ app.all("/{*splat}", (req, res, next) => {
 });
 
 /* Error Handling using middleware */
+// app.use((err, req, res, next) => {
+//   let { statusCode = 500, message = "Something went wrong" } = err;
+//   res.status(statusCode).render("errors.ejs", {statusCode, message });
+// });
 app.use((err, req, res, next) => {
+  console.error(err); // shows the real error in Render logs
   let { statusCode = 500, message = "Something went wrong" } = err;
-  res.status(statusCode).render("errors.ejs", {statusCode, message });
+  res.status(statusCode).render("errors.ejs", {
+    statusCode,
+    message,
+    currUser: req.user || null,
+    success: [],
+    error: [],
+  });
 });
 
 app.listen(process.env.PORT || 8080, () => {
