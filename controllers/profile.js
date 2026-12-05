@@ -46,49 +46,13 @@ const uploadProfilePhoto = (buffer) =>
 
 // Update account details and an optional profile photo in one submission.
 module.exports.update = async (req, res) => {
-  const username = String(req.body.username || "").trim();
-  const email = String(req.body.email || "")
-    .trim()
-    .toLowerCase();
+  const { username, email } = req.body;
   const removePhoto = req.body.removePhoto === "true";
-
-  if (!username || !email) {
-    req.flash("error", "Username and email are required.");
-    return res.redirect("/profile/edit");
-  }
-
-  if (
-    !/^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?(?:\.[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?)+$/i.test(
-      email,
-    )
-  ) {
-    req.flash("error", "Please enter a valid email address.");
-    return res.redirect("/profile/edit");
-  }
-
-  const existingUser = await User.findOne({
-    username,
-    _id: { $ne: req.user._id },
-  });
-
-  if (existingUser) {
-    req.flash(
-      "error",
-      "That username is already taken. Please choose another.",
-    );
-    return res.redirect("/profile/edit");
-  }
 
   const previousPhoto = req.user.image && { ...req.user.image };
   let uploadedPhoto = null;
 
   if (req.file) {
-    const allowedTypes = ["image/jpeg", "image/png", "image/jpg"];
-    if (!allowedTypes.includes(req.file.mimetype)) {
-      req.flash("error", "Please choose a JPG, PNG or JPEG image.");
-      return res.redirect("/profile/edit");
-    }
-
     // This is the first point at which the selected image is uploaded.
     uploadedPhoto = await uploadProfilePhoto(req.file.buffer);
     req.user.image = {
@@ -162,24 +126,7 @@ module.exports.resetPasswordForm = (req, res) => {
 };
 
 module.exports.updatePassword = async (req, res) => {
-  const currentPassword = req.body.currentPassword;
-  const newPassword = req.body.newPassword;
-  const confirmPassword = req.body.confirmPassword;
-
-  if (!currentPassword || !newPassword || !confirmPassword) {
-    req.flash("error", "Please fill in all password fields.");
-    return res.redirect("/profile/reset-password");
-  }
-
-  if (newPassword.length < 8) {
-    req.flash("error", "Your new password must be at least 8 characters long.");
-    return res.redirect("/profile/reset-password");
-  }
-
-  if (newPassword !== confirmPassword) {
-    req.flash("error", "New password and confirmation do not match.");
-    return res.redirect("/profile/reset-password");
-  }
+  const { currentPassword, newPassword } = req.body;
   try {
     await req.user.changePassword(currentPassword, newPassword);
 

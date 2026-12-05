@@ -35,7 +35,7 @@
     </nav>
 
     <section class="wander-profile-content">
-      <form class="wander-profile-edit-form" action="/profile/reset-password" method="POST" autocomplete="off">
+      <form id="reset-password-form" class="wander-profile-edit-form" action="/profile/reset-password" method="POST" autocomplete="off" novalidate>
         <div class="wander-profile-section-heading">
           <div>
             <span class="wander-profile-kicker">ACCOUNT SECURITY</span>
@@ -52,6 +52,8 @@
               <i class="fa-regular fa-eye" aria-hidden="true"></i>
             </button>
           </div>
+          <div class="valid-feedback">Looks good.</div>
+          <div class="invalid-feedback">Please enter your current password.</div>
         </div>
 
         <div class="wander-profile-edit-field">
@@ -62,6 +64,8 @@
               <i class="fa-regular fa-eye" aria-hidden="true"></i>
             </button>
           </div>
+          <div class="valid-feedback">Looks good.</div>
+          <div class="invalid-feedback">New password must be at least 8 characters long.</div>
           <small class="text-muted">Use at least 8 characters.</small>
         </div>
 
@@ -73,6 +77,8 @@
               <i class="fa-regular fa-eye" aria-hidden="true"></i>
             </button>
           </div>
+          <div class="valid-feedback">Passwords match.</div>
+          <div class="invalid-feedback">Please confirm your new password.</div>
         </div>
 
         <div class="wander-profile-edit-note">
@@ -91,4 +97,5 @@
     </section>
   </div>
 </main>
+<script src="/js/user/resetPassword.js" defer></script>
 <script src="/js/user/showPassword.js" defer></script>
