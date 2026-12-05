@@ -85,8 +85,11 @@ passport.serializeUser((user, done) => {
 
 passport.deserializeUser(async (id, done) => {
   try {
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return done(null, false); // invalid/old session -> treat as logged out
+    }
     const user = await User.findById(id);
-    done(null, user);
+    done(null, user || false);
   } catch (error) {
     done(error);
   }
@@ -113,11 +116,7 @@ app.all("/{*splat}", (req, res, next) => {
   next(new ExpressError(404, "Page Not Found"));
 });
 
-/* Error Handling using middleware */
-// app.use((err, req, res, next) => {
-//   let { statusCode = 500, message = "Something went wrong" } = err;
-//   res.status(statusCode).render("errors.ejs", {statusCode, message });
-// });
+
 app.use((err, req, res, next) => {
   console.error(err); // shows the real error in Render logs
   let { statusCode = 500, message = "Something went wrong" } = err;
