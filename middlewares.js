@@ -1,7 +1,28 @@
 const ExpressError = require("./utils/ExpressError.js");
-const { listingSchema, reviewSchema } = require("./schema.js");
+const { listingSchema, reviewSchema, signupSchema } = require("./schema.js");
 const Listing = require("./models/listing.js");
 const Review = require("./models/review.js");
+
+
+// Signup form validation
+module.exports.validateSignup = (req, res, next) => {
+  const { error, value } = signupSchema.validate(req.body, {
+    abortEarly: false,
+    stripUnknown: true,
+  });
+
+  if (error) {
+    const message = error.details
+      .map((detail) => detail.message)
+      .join(", ");
+
+    req.flash("error", message);
+    return res.redirect("/signup");
+  }
+
+  req.body = value;
+  next();
+};
 
 // form validation func.
 module.exports.validateListing = (req, res, next) => {

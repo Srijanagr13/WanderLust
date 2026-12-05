@@ -5,19 +5,9 @@ module.exports.signupForm = (req, res) => {
 };
 
 module.exports.signup = async (req, res, next) => {
-  const email = String(req.body.email || "")
-    .trim()
-    .toLowerCase();
-  if (
-    !/^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?(?:\.[A-Z0-9](?:[A-Z0-9-]*[A-Z0-9])?)+$/i.test(
-      email,
-    )
-  ) {
-    req.flash("error", "Please enter a valid email address.");
-    return res.redirect("/signup");
-  }
   try {
     let { username, email, password } = req.body;
+    email = email.toLowerCase();
     let newUser = new User({ email, username });
     let registeredUser = await User.register(newUser, password);
     req.login(registeredUser, (err) => {

@@ -1,3 +1,4 @@
+// to show password
 document.addEventListener("click", (event) => {
   const toggleButton = event.target.closest("[data-toggle-password]");
 

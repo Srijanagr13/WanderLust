@@ -85,7 +85,7 @@ module.exports.update = async (req, res) => {
   if (req.file) {
     const allowedTypes = ["image/jpeg", "image/png", "image/jpg"];
     if (!allowedTypes.includes(req.file.mimetype)) {
-      req.flash("error", "Please choose a JPG, PNG or WEBP image.");
+      req.flash("error", "Please choose a JPG, PNG or JPEG image.");
       return res.redirect("/profile/edit");
     }
 

@@ -1,10 +1,10 @@
 <% layout('/layouts/boilerplate.ejs') %>
+
 <link rel="stylesheet" href="/css/user/authPages.css">
 
 <main class="auth-page auth-signup">
   <section class="auth-shell">
     <div class="auth-visual">
-
       <div class="brand">
         <a href="/" class="auth-brand">
           <i class="fa-regular fa-compass"></i>
@@ -17,6 +17,7 @@
         <h1>Start with a<br>place. Leave with<br><em>a story.</em></h1>
         <p>Discover stays, explore new corners of the world, and make every trip count.</p>
       </div>
+
       <span class="auth-visual__foot">YOUR JOURNEY STARTS HERE</span>
     </div>
 
@@ -26,51 +27,112 @@
         <h2>Create your<br><em>account.</em></h2>
         <p class="auth-intro">A few details, then you’re ready to explore.</p>
 
-        <form method="POST" class="needs-validation auth-form" novalidate action="/signup">
+        <form
+          id="signup-form"
+          class="needs-validation auth-form"
+          action="/signup"
+          method="POST"
+          novalidate
+        >
           <div class="auth-field mb-2">
             <label for="username">Username</label>
-            <input name="username" id="username" placeholder="Choose a username" type="text" class="form-control" autocomplete="username" required>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              class="form-control"
+              placeholder="Choose a username"
+              autocomplete="username"
+              required
+            >
             <div class="valid-feedback">Looks good.</div>
             <div class="invalid-feedback">Please enter a username.</div>
           </div>
 
           <div class="auth-field mb-2">
             <label for="email">Email</label>
-            <input name="email" id="email" placeholder="you@example.com" type="email" class="form-control" autocomplete="email" required>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-control"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            >
             <div class="valid-feedback">Looks good.</div>
             <div class="invalid-feedback">Please enter a valid email address.</div>
           </div>
 
           <div class="auth-field mb-2">
-            <label for="password">Password</label>
+            <label for="signup-password">Password</label>
             <div class="password-wrapper">
-              <input name="password" type="password" placeholder="Create a password" id="signup-password" class="form-control" autocomplete="new-password" required>
-              <button type="button" data-toggle-password id="toggleSignupPassword" data-target="#signup-password" class="password-toggle" aria-label="Show password">
+              <input
+                type="password"
+                id="signup-password"
+                name="password"
+                class="form-control"
+                placeholder="Create a password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+              >
+              <button
+                type="button"
+                id="toggleSignupPassword"
+                class="password-toggle"
+                data-toggle-password
+                data-target="#signup-password"
+                aria-label="Show password"
+              >
                 <i class="fa-regular fa-eye"></i>
               </button>
             </div>
             <div class="valid-feedback">Looks good.</div>
-            <div class="invalid-feedback">Please enter a password.</div>
-          </div>
-          <div class="auth-field mb-3">
-            <label for="signup-Re-Enter-password">Re-Enter Password</label>
-            <div class="password-wrapper">
-              <input name="password" type="password" placeholder="Re-Enter your password" id="signup-Re-Enter-password" class="form-control" autocomplete="new-password" required>
-              <button type="button" data-toggle-password id="toggleSignupConfirmPassword" data-target="#signup-Re-Enter-password" class="password-toggle" aria-label="Show password">
-                <i class="fa-regular fa-eye"></i>
-              </button>
-            </div>
-            <div class="valid-feedback">Looks good.</div>
-            <div class="invalid-feedback">Please enter a password.</div>
+            <div class="invalid-feedback">Password must be at least 8 characters long.</div>
           </div>
 
-          <button class="auth-submit" type="submit">Create account <span aria-hidden="true">↗</span></button>
+          <div class="auth-field mb-3">
+            <label for="signup-confirm-password">Re-Enter Password</label>
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="signup-confirm-password"
+                name="confirmPassword"
+                class="form-control"
+                placeholder="Re-Enter your password"
+                autocomplete="new-password"
+                required
+              >
+              <button
+                type="button"
+                id="toggleSignupConfirmPassword"
+                class="password-toggle"
+                data-toggle-password
+                data-target="#signup-confirm-password"
+                aria-label="Show password"
+              >
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+            <div class="valid-feedback">Looks good.</div>
+            <div class="invalid-feedback" id="confirmPasswordError">
+              Please enter a password.
+            </div>
+          </div>
+
+          <button class="auth-submit" type="submit">
+            Create account <span aria-hidden="true">↗</span>
+          </button>
         </form>
 
-        <p class="auth-switch">Already have an account? <a href="/login">Login</a></p>
+        <p class="auth-switch">
+          Already have an account? <a href="/login">Login</a>
+        </p>
       </div>
     </div>
   </section>
 </main>
 
-<script src="/js/showPassword.js" defer></script>
+<script src="/js/user/signup.js" defer></script>
+<script src="/js/user/showPassword.js" defer></script>
